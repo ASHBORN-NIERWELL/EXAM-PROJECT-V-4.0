@@ -278,7 +278,23 @@ export default function ExamTracker() {
                               onUpdateExam={handleUpdateExam} 
                           />
                       ))}
-                      {exams.length === 0 && <div className="text-center p-12 bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 text-slate-400">No subjects added yet.</div>}
+                      {exams.length === 0 && (
+                          <div className="text-center p-12 bg-white dark:bg-slate-800 rounded-2xl border border-dashed border-slate-300 dark:border-slate-700 flex flex-col items-center justify-center animate-in fade-in duration-500">
+                              <div className="w-20 h-20 bg-indigo-50 dark:bg-indigo-900/30 rounded-full flex items-center justify-center mb-4 text-indigo-500 dark:text-indigo-400 shadow-sm border border-indigo-100 dark:border-indigo-800">
+                                  <BookOpen size={36} />
+                              </div>
+                              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-2">Your Academic Journey Starts Here</h3>
+                              <p className="text-slate-500 dark:text-slate-400 mb-6 max-w-sm mx-auto">
+                                  You haven't added any subjects yet. Click the <strong className="text-indigo-600 dark:text-indigo-400">Timeline</strong> tab above to add your first exam and start earning XP!
+                              </p>
+                              <button 
+                                  onClick={() => setActiveTab('timetable')}
+                                  className="px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-lg shadow-indigo-200 dark:shadow-none transition-all flex items-center gap-2 active:scale-95"
+                              >
+                                  Get Started
+                              </button>
+                          </div>
+                      )}
                   </div>
                   
                   {/* UPDATED: Removed quiz integration */}

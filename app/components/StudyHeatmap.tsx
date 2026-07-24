@@ -43,20 +43,20 @@ export default function StudyHeatmap({ exams }: Props) {
   // 3. Color Map
   const getColor = (level: number) => {
     switch (level) {
-      case 0: return 'bg-slate-100'; // Empty (Gray)
-      case 1: return 'bg-emerald-200'; // Light Green
-      case 2: return 'bg-emerald-300';
-      case 3: return 'bg-emerald-500';
-      case 4: return 'bg-emerald-700'; // Dark Green
-      default: return 'bg-slate-100';
+      case 0: return 'bg-slate-100 dark:bg-slate-800'; // Empty
+      case 1: return 'bg-emerald-200 dark:bg-emerald-900/50'; 
+      case 2: return 'bg-emerald-300 dark:bg-emerald-700/70';
+      case 3: return 'bg-emerald-500 dark:bg-emerald-500';
+      case 4: return 'bg-emerald-700 dark:bg-emerald-400'; 
+      default: return 'bg-slate-100 dark:bg-slate-800';
     }
   };
 
   return (
-    <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm mt-6">
+    <div className="bg-white dark:bg-slate-800/50 p-6 rounded-2xl border border-slate-200 dark:border-slate-700 shadow-sm mt-6 transition-colors">
       <div className="flex items-center gap-2 mb-4">
         <Activity size={20} className="text-slate-400" />
-        <h3 className="text-lg font-bold text-slate-800">Consistency Heatmap</h3>
+        <h3 className="text-lg font-bold text-slate-800 dark:text-slate-200">Consistency Heatmap</h3>
       </div>
 
       {/* The Grid */}
@@ -81,9 +81,9 @@ export default function StudyHeatmap({ exams }: Props) {
       {/* Legend */}
       <div className="flex justify-end items-center gap-2 mt-4 text-xs text-slate-400 font-medium">
         <span>Less</span>
-        <div className="w-3 h-3 bg-slate-100 rounded-sm"></div>
-        <div className="w-3 h-3 bg-emerald-300 rounded-sm"></div>
-        <div className="w-3 h-3 bg-emerald-700 rounded-sm"></div>
+        <div className="w-3 h-3 bg-slate-100 dark:bg-slate-800 rounded-sm"></div>
+        <div className="w-3 h-3 bg-emerald-300 dark:bg-emerald-700/70 rounded-sm"></div>
+        <div className="w-3 h-3 bg-emerald-700 dark:bg-emerald-400 rounded-sm"></div>
         <span>More</span>
       </div>
     </div>

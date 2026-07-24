@@ -58,7 +58,7 @@ export default function ExamCard({ exam, isExpanded, onToggle, onDeleteExam, onA
     <>
       <div 
         id={`exam-card-${exam.id}`} // <--- NEW ID FOR SCROLLING
-        className={cn("bg-white dark:bg-slate-800 rounded-2xl border overflow-hidden shadow-sm transition-all relative scroll-mt-24", isExpanded ? "border-indigo-500 dark:border-indigo-400 ring-1 ring-indigo-500/20" : "border-slate-200 dark:border-slate-700")}
+        className={cn("bg-white dark:bg-slate-800 rounded-2xl border overflow-hidden shadow-sm transition-all duration-300 relative scroll-mt-24 group hover:shadow-md hover:-translate-y-1", isExpanded ? "border-indigo-500 dark:border-indigo-400 ring-1 ring-indigo-500/20" : "border-slate-200 dark:border-slate-700")}
       >
         <button 
           onClick={onToggle} // <--- Uses Parent Handler
@@ -80,9 +80,14 @@ export default function ExamCard({ exam, isExpanded, onToggle, onDeleteExam, onA
                 )}
               </div>
             </div>
-            <div className="text-right">
-              <div className="text-3xl font-black text-slate-200 dark:text-slate-700">{preparedness}%</div>
-              <div className="text-xs font-bold text-slate-400 uppercase">Preparedness</div>
+            <div className="text-right relative group/tooltip">
+              <div className="text-3xl font-black text-slate-200 dark:text-slate-700 transition-colors group-hover:text-indigo-100 dark:group-hover:text-slate-600">{preparedness}%</div>
+              <div className="text-xs font-bold text-slate-400 uppercase border-b border-dashed border-slate-300 dark:border-slate-600 cursor-help inline-block">Preparedness</div>
+              
+              {/* Tooltip */}
+              <div className="absolute right-0 top-full mt-2 w-48 p-2 bg-slate-800 text-white text-[10px] rounded-lg shadow-xl opacity-0 invisible group-hover/tooltip:opacity-100 group-hover/tooltip:visible transition-all z-30 text-left font-medium leading-relaxed pointer-events-none">
+                  Based on your baseline familiarity and completed focus sessions.
+              </div>
             </div>
           </div>
 
@@ -160,10 +165,14 @@ export default function ExamCard({ exam, isExpanded, onToggle, onDeleteExam, onA
                 )}
 
                 <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-100 dark:border-slate-700 mt-6 shadow-sm">
-                    <div className="flex items-center gap-3 mb-3">
+                    <div className="flex items-center gap-3 mb-3 relative group/fam">
                         <SlidersHorizontal size={16} className="text-slate-400" />
-                        <label htmlFor={`fam-${exam.id}`} className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex-1">Baseline Familiarity</label>
+                        <label htmlFor={`fam-${exam.id}`} className="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase flex-1 border-b border-dashed border-slate-300 dark:border-slate-600 cursor-help">Baseline Familiarity</label>
                         <span className="text-sm font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-900/30 px-2 py-0.5 rounded">{exam.familiarity}%</span>
+                        
+                        <div className="absolute left-8 bottom-full mb-2 w-48 p-2 bg-slate-800 text-white text-[10px] rounded-lg shadow-xl opacity-0 invisible group-hover/fam:opacity-100 group-hover/fam:visible transition-all z-30 text-left font-medium leading-relaxed pointer-events-none">
+                            How well you already know this subject. Increase this manually if you feel confident!
+                        </div>
                     </div>
                     <input 
                         id={`fam-${exam.id}`}
