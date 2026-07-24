@@ -16,6 +16,9 @@ import ProfileModal from './ProfileModal';
 import { cn, calculatePreparedness } from '../utils';
 import { db } from '../firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { useAuth } from './AuthProvider';
+import { LogOut } from 'lucide-react';
+import { auth } from '../firebase';
 
 const INITIAL_DATA: Exam[] = [
   { 
@@ -42,6 +45,7 @@ export default function ExamTracker() {
   const [darkMode, setDarkMode] = useState(false);
   const [expandedExamId, setExpandedExamId] = useState<string | null>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const { user, profile } = useAuth();
 
   const [toasts, setToasts] = useState<Toast[]>([]);
 
@@ -58,13 +62,14 @@ export default function ExamTracker() {
 
   useEffect(() => {
     const loadData = async () => {
+      if (!user) return;
       try {
-        const docRef = doc(db, 'users', 'defaultUser');
+        const docRef = doc(db, 'users', user.uid);
         const docSnap = await getDoc(docRef);
         
         if (docSnap.exists()) {
             const data = docSnap.data();
-            if (data.exams && data.exams.length > 0) setExams(data.exams);
+            if (Array.isArray(data.exams)) setExams(data.exams);
             else setExams(INITIAL_DATA);
             if (data.settings && data.settings.darkMode !== undefined) setDarkMode(data.settings.darkMode);
         } else {
@@ -77,15 +82,17 @@ export default function ExamTracker() {
       finally { setIsLoaded(true); }
     };
     loadData();
-  }, []);
+  }, [user]);
 
   useEffect(() => {
     if (!isLoaded) return;
     const saveData = async () => {
+      if (!user) return;
       setIsSaving(true);
       try {
-        const docRef = doc(db, 'users', 'defaultUser');
-        await setDoc(docRef, { exams, settings: { darkMode } });
+        const docRef = doc(db, 'users', user.uid);
+        // Save exams and settings, keeping the profile data intact if possible, though merge is better
+        await setDoc(docRef, { exams, settings: { darkMode } }, { merge: true });
       } catch (error) { 
           console.error("Firebase save error:", error);
           showToast("Failed to save data!", "error"); 
@@ -94,7 +101,7 @@ export default function ExamTracker() {
     };
     const timeoutId = setTimeout(() => saveData(), 1000); 
     return () => clearTimeout(timeoutId);
-  }, [exams, darkMode, isLoaded]);
+  }, [exams, darkMode, isLoaded, user]);
 
   const handleSmartFocus = (id: string) => {
     setExpandedExamId(id);
@@ -195,12 +202,19 @@ export default function ExamTracker() {
              <CharacterEvolution exams={exams} compact={true} />
 
              <div className="flex items-center gap-3">
-                <button 
+                 <button 
                     onClick={() => setIsProfileOpen(true)}
                     className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-2xl flex items-center justify-center border-2 border-indigo-200 dark:border-indigo-700 hover:scale-105 transition-transform shadow-sm cursor-pointer"
                     title="Open Profile & Analysis"
                 >
-                    🧙‍♂️
+                    {profile?.avatar || '🧙‍♂️'}
+                </button>
+                <button
+                    onClick={() => auth.signOut()}
+                    className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 shadow-sm border border-slate-200 dark:border-slate-700 transition-all"
+                    title="Log Out"
+                >
+                    <LogOut size={18} />
                 </button>
 
                 <div className="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-1"></div>

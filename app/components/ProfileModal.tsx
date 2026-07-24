@@ -4,6 +4,7 @@ import React from 'react';
 import { X, Trophy, Target, Zap, Clock, TrendingUp, Award, Crown, AlertTriangle } from 'lucide-react';
 import { Exam } from '../types';
 import { calculatePreparedness, cn } from '../utils';
+import { useAuth, AVATARS } from './AuthProvider';
 
 type Props = {
   isOpen: boolean;
@@ -12,6 +13,7 @@ type Props = {
 };
 
 export default function ProfileModal({ isOpen, onClose, exams }: Props) {
+  const { profile, updateProfile } = useAuth();
   if (!isOpen) return null;
 
   // --- 1. CALCULATE RAW STATS ---
@@ -86,11 +88,11 @@ export default function ProfileModal({ isOpen, onClose, exams }: Props) {
             
             <div className="flex items-center gap-6 relative z-10">
                 <div className="w-24 h-24 rounded-full border-4 border-white/20 bg-white/10 flex items-center justify-center text-4xl shadow-xl">
-                    🧙‍♂️
+                    {profile?.avatar || '🧙‍♂️'}
                 </div>
                 <div>
                     <div className="text-indigo-200 text-xs font-bold uppercase tracking-widest mb-1">Student Profile</div>
-                    <h2 className="text-3xl font-black tracking-tight">Rukshika</h2>
+                    <h2 className="text-3xl font-black tracking-tight">{profile?.displayName || 'Scholar'}</h2>
                     <p className="text-indigo-100/80 font-medium text-sm flex items-center gap-2 mt-1">
                         <Zap size={14} className="text-amber-400" fill="currentColor"/> 
                         Level {Math.floor(avgPreparedness / 10) + 1} Scholar
@@ -101,6 +103,27 @@ export default function ProfileModal({ isOpen, onClose, exams }: Props) {
 
         {/* --- SCROLLABLE CONTENT --- */}
         <div className="p-8 overflow-y-auto space-y-8">
+
+            {/* 0. AVATAR SELECTION */}
+            <div>
+                <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200 mb-3 uppercase tracking-wider">Choose your Avatar</h3>
+                <div className="flex gap-2 flex-wrap">
+                    {AVATARS.map(avatar => (
+                        <button
+                            key={avatar}
+                            onClick={() => updateProfile({ avatar })}
+                            className={cn(
+                                "w-12 h-12 text-2xl rounded-2xl flex items-center justify-center transition-all border-2",
+                                profile?.avatar === avatar 
+                                    ? "bg-indigo-100 border-indigo-500 shadow-md transform scale-110" 
+                                    : "bg-slate-100 border-transparent hover:bg-slate-200 hover:scale-105"
+                            )}
+                        >
+                            {avatar}
+                        </button>
+                    ))}
+                </div>
+            </div>
             
             {/* 1. CRITICAL ANALYSIS (The Gap) */}
             <div className="space-y-4">

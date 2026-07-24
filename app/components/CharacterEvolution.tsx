@@ -4,6 +4,7 @@ import React from 'react';
 import { User, Zap, Crown, Swords, Star, Dumbbell, Brain } from 'lucide-react';
 import { Exam } from '../types';
 import { calculatePreparedness, cn } from '../utils';
+import { useAuth } from './AuthProvider';
 
 type Props = {
   exams: Exam[];
@@ -11,6 +12,7 @@ type Props = {
 };
 
 export default function CharacterEvolution({ exams, compact = false }: Props) {
+  const { profile } = useAuth();
   
   const totalSubjects = exams.length;
   if (totalSubjects === 0) return null;
