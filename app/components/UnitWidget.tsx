@@ -29,12 +29,12 @@ export default function UnitWidget({ units, onAddUnit, onDeleteUnit, onDeleteExa
       {/* List of Units */}
       <div className="space-y-3 mb-6">
         {units.map(unit => (
-          <div key={unit.id} className="flex items-center justify-between bg-white p-3 rounded-lg border border-slate-200 shadow-sm">
+          <div key={unit.id} className="flex flex-col sm:flex-row sm:items-center justify-between bg-white dark:bg-slate-800 p-3 rounded-lg border border-slate-200 dark:border-slate-700 shadow-sm gap-3 sm:gap-0">
             <div className="flex-1">
-              <div className="font-bold text-slate-700">{unit.name}</div>
-              <div className="text-xs text-slate-400">{unit.hours} hrs studied • {unit.testsTaken} tests</div>
+              <div className="font-bold text-slate-700 dark:text-slate-200">{unit.name}</div>
+              <div className="text-xs text-slate-400 dark:text-slate-500">{unit.hours} hrs studied • {unit.testsTaken} tests</div>
             </div>
-            <div className="flex items-center gap-4">
+            <div className="flex items-center justify-between sm:justify-end gap-4 w-full sm:w-auto border-t sm:border-0 border-slate-100 dark:border-slate-700 pt-2 sm:pt-0">
               <div className={cn("text-sm font-bold px-2 py-1 rounded", unit.avgScore < 50 ? "bg-red-100 text-red-600" : "bg-green-100 text-green-600")}>
                 {unit.avgScore}% Avg
               </div>
@@ -53,15 +53,15 @@ export default function UnitWidget({ units, onAddUnit, onDeleteUnit, onDeleteExa
       </div>
 
       {/* Add Unit Form */}
-      <div className="bg-white p-4 rounded-xl border border-dashed border-slate-300">
+      <div className="bg-white dark:bg-slate-800 p-4 rounded-xl border border-dashed border-slate-300 dark:border-slate-600">
         <h4 className="text-xs font-bold text-slate-400 uppercase mb-3">Add Progress Log</h4>
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           <input 
             aria-label="Unit Name"
             placeholder="Unit Name" 
             value={name} 
             onChange={e => setName(e.target.value)} 
-            className="col-span-1 md:col-span-4 p-2 bg-slate-50 rounded border border-slate-200 text-sm"
+            className="col-span-2 md:col-span-4 p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700 text-sm dark:text-white"
           />
           <div>
             <label htmlFor="u-hours" className="text-[10px] uppercase font-bold text-slate-400 block mb-1">Hours</label>
@@ -71,7 +71,7 @@ export default function UnitWidget({ units, onAddUnit, onDeleteUnit, onDeleteExa
                 type="number" 
                 value={hours} 
                 onChange={e => setHours(parseInt(e.target.value))} 
-                className="w-full p-2 bg-slate-50 rounded border border-slate-200 text-sm"
+                className="w-full p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700 text-sm dark:text-white"
             />
           </div>
           <div>
@@ -82,7 +82,7 @@ export default function UnitWidget({ units, onAddUnit, onDeleteUnit, onDeleteExa
                 type="number" 
                 value={tests} 
                 onChange={e => setTests(parseInt(e.target.value))} 
-                className="w-full p-2 bg-slate-50 rounded border border-slate-200 text-sm"
+                className="w-full p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700 text-sm dark:text-white"
             />
           </div>
           <div>
@@ -93,14 +93,14 @@ export default function UnitWidget({ units, onAddUnit, onDeleteUnit, onDeleteExa
                 type="number" 
                 value={score} 
                 onChange={e => setScore(parseInt(e.target.value))} 
-                className="w-full p-2 bg-slate-50 rounded border border-slate-200 text-sm"
+                className="w-full p-2 bg-slate-50 dark:bg-slate-900 rounded border border-slate-200 dark:border-slate-700 text-sm dark:text-white"
             />
           </div>
-          <div className="flex items-end">
+          <div className="flex items-end col-span-2 md:col-span-1">
             <button 
                 onClick={handleAdd} 
                 aria-label="Add Unit Log"
-                className="w-full p-2 bg-slate-800 text-white text-sm font-bold rounded hover:bg-slate-900"
+                className="w-full p-2 bg-slate-800 dark:bg-indigo-600 text-white text-sm font-bold rounded hover:bg-slate-900 dark:hover:bg-indigo-700 transition-colors"
             >
                 Add Log
             </button>

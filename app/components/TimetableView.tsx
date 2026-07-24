@@ -49,14 +49,14 @@ export default function TimetableView({ exams }: Props) {
                               </div>
                               <div>
                                   <h3 className={cn("text-lg font-bold", isPast ? "text-slate-500 line-through" : "text-slate-800 dark:text-slate-100")}>{exam.subject}</h3>
-                                  <div className="text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2 mt-1">
+                                  <div className="text-sm text-slate-500 dark:text-slate-400 flex flex-wrap items-center gap-2 mt-1">
                                       <span className="font-semibold text-slate-700 dark:text-slate-300">{format(date, 'EEEE')}</span>
-                                      <span>•</span>
-                                      <span className="flex items-center gap-1 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                                      <span className="hidden sm:inline">•</span>
+                                      <span className="flex items-center gap-1 bg-slate-100 dark:bg-slate-700 px-2 py-0.5 rounded text-xs font-bold uppercase tracking-wider text-slate-600 dark:text-slate-300 shrink-0">
                                           <Clock size={12} /> {formatTime(exam.time)}
                                       </span>
-                                      <span>•</span>
-                                      <span>{exam.credits} Credits</span>
+                                      <span className="hidden sm:inline">•</span>
+                                      <span className="shrink-0">{exam.credits} Credits</span>
                                   </div>
                               </div>
                           </div>

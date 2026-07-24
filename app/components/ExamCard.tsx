@@ -119,31 +119,31 @@ export default function ExamCard({ exam, isExpanded, onToggle, onDeleteExam, onA
           <div className="relative border-t border-slate-100 dark:border-slate-700">
              
              {/* Toolbar */}
-             <div className="flex items-center justify-end gap-2 p-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-700 backdrop-blur-sm sticky top-0 z-20">
-                <span className="text-[10px] font-bold uppercase text-slate-400 mr-auto pl-2 tracking-wider">Quick Actions</span>
+             <div className="flex flex-wrap items-center justify-end gap-2 p-3 bg-slate-50 dark:bg-slate-800/80 border-b border-slate-100 dark:border-slate-700 backdrop-blur-sm sticky top-0 z-20">
+                <span className="hidden sm:block text-[10px] font-bold uppercase text-slate-400 mr-auto pl-2 tracking-wider">Quick Actions</span>
 
                 <button 
                   onClick={() => setShowTimer(true)}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-rose-100 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-rose-200 dark:hover:bg-rose-500/20 transition-all active:scale-95"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 bg-rose-100 dark:bg-rose-500/10 text-rose-700 dark:text-rose-400 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-rose-200 dark:hover:bg-rose-500/20 transition-all active:scale-95 whitespace-nowrap"
                   title="Start Focus Timer" 
                 >
-                  <Timer size={14} /> Focus Mode
+                  <Timer size={14} /> <span className="hidden sm:inline">Focus</span>
                 </button>
                 
                 <button 
                   onClick={() => setShowSyllabus(!showSyllabus)}
-                  className={cn("flex items-center gap-1.5 px-4 py-2 text-xs font-bold uppercase tracking-wide rounded-lg transition-all active:scale-95", showSyllabus ? "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400" : "bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600")}
+                  className={cn("flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 text-xs font-bold uppercase tracking-wide rounded-lg transition-all active:scale-95 whitespace-nowrap", showSyllabus ? "bg-amber-100 text-amber-700 dark:bg-amber-500/10 dark:text-amber-400" : "bg-white dark:bg-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-600 border border-slate-200 dark:border-slate-600")}
                   title="Toggle Syllabus Heatmap" 
                 >
-                  <LayoutList size={14} /> Syllabus
+                  <LayoutList size={14} /> <span className="hidden sm:inline">Syllabus</span>
                 </button>
 
                 <button 
                   onClick={() => setShowImport(true)}
-                  className="flex items-center gap-1.5 px-4 py-2 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition-all active:scale-95"
+                  className="flex-1 sm:flex-none flex items-center justify-center gap-1.5 px-3 py-2 bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 text-xs font-bold uppercase tracking-wide rounded-lg hover:bg-indigo-100 dark:hover:bg-indigo-500/20 transition-all active:scale-95 whitespace-nowrap"
                   title="Auto-Map Content" 
                 >
-                  <Sparkles size={14} /> Auto-Map
+                  <Sparkles size={14} /> <span className="hidden sm:inline">Map</span>
                 </button>
              </div>
 

@@ -188,69 +188,69 @@ export default function ExamTracker() {
       <div className="max-w-6xl mx-auto p-4 md:p-8 space-y-8 font-sans">
         
         <header className="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div className="flex-1">
-              <div className="flex items-center gap-3 mb-2">
-                  <h1 className="text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Academic Analytics</h1>
+          <div className="flex-1 text-center md:text-left">
+              <div className="flex items-center justify-center md:justify-start gap-3 mb-2">
+                  <h1 className="text-2xl md:text-3xl font-extrabold tracking-tight text-slate-900 dark:text-white">Academic Analytics</h1>
                   <div className={cn("text-xs font-bold px-2 py-1 rounded-full flex items-center gap-1 transition-all", isSaving ? "bg-amber-100 text-amber-700 dark:bg-amber-900/30 dark:text-amber-400" : "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/30 dark:text-emerald-400")}>
-                      <HardDrive size={12} /> {isSaving ? "Saving..." : "Saved"}
+                      <HardDrive size={12} /> <span className="hidden sm:inline">{isSaving ? "Saving..." : "Saved"}</span>
                   </div>
               </div>
-              <p className="text-slate-500 dark:text-slate-400 font-medium">Exam preparedness & timetable management.</p>
+              <p className="text-sm md:text-base text-slate-500 dark:text-slate-400 font-medium">Exam preparedness & timetable management.</p>
           </div>
 
-          <div className="flex flex-col items-end gap-3">
+          <div className="flex flex-col items-center md:items-end gap-4 w-full md:w-auto">
              <CharacterEvolution exams={exams} compact={true} />
 
-             <div className="flex items-center gap-3">
+             <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 w-full">
                  <button 
                     onClick={() => setIsProfileOpen(true)}
-                    className="w-10 h-10 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-2xl flex items-center justify-center border-2 border-indigo-200 dark:border-indigo-700 hover:scale-105 transition-transform shadow-sm cursor-pointer"
+                    className="w-10 h-10 shrink-0 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-2xl flex items-center justify-center border-2 border-indigo-200 dark:border-indigo-700 hover:scale-105 transition-transform shadow-sm cursor-pointer"
                     title="Open Profile & Analysis"
                 >
                     {profile?.avatar || '🧙‍♂️'}
                 </button>
                 <button
                     onClick={() => auth.signOut()}
-                    className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 shadow-sm border border-slate-200 dark:border-slate-700 transition-all"
+                    className="p-2.5 shrink-0 rounded-xl bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 shadow-sm border border-slate-200 dark:border-slate-700 transition-all"
                     title="Log Out"
                 >
                     <LogOut size={18} />
                 </button>
 
-                <div className="w-px h-8 bg-slate-200 dark:bg-slate-700 mx-1"></div>
+                <div className="hidden sm:block w-px h-8 bg-slate-200 dark:bg-slate-700 mx-1"></div>
 
                 <button 
                     onClick={() => setDarkMode(!darkMode)}
-                    className="p-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-sm border border-slate-200 dark:border-slate-700 transition-all"
+                    className="p-2.5 shrink-0 rounded-xl bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-sm border border-slate-200 dark:border-slate-700 transition-all"
                     title="Toggle Theme"
                 >
                     {darkMode ? <Sun size={18} /> : <Moon size={18} />}
                 </button>
 
-                <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center overflow-x-auto">
+                <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center overflow-x-auto w-full sm:w-auto mt-2 sm:mt-0 snap-x">
                     <button 
                         onClick={() => setActiveTab('dashboard')}
-                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap", activeTab === 'dashboard' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
+                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'dashboard' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
-                        <LayoutDashboard size={16} /> Dashboard
+                        <LayoutDashboard size={16} /> <span className="hidden sm:inline">Dashboard</span>
                     </button>
                     <button 
                         onClick={() => setActiveTab('weekly-plan')}
-                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap", activeTab === 'weekly-plan' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
+                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'weekly-plan' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
-                        📅 Weekly Plan
+                        📅 <span className="hidden sm:inline">Weekly Plan</span>
                     </button>
                     <button 
                         onClick={() => setActiveTab('focus-studio')}
-                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap", activeTab === 'focus-studio' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
+                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'focus-studio' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
-                        ⚡ Focus Studio
+                        ⚡ <span className="hidden sm:inline">Focus Studio</span>
                     </button>
                     <button 
                         onClick={() => setActiveTab('timetable')}
-                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap", activeTab === 'timetable' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
+                        className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'timetable' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
-                        <Calendar size={16} /> Timeline
+                        <Calendar size={16} /> <span className="hidden sm:inline">Timeline</span>
                     </button>
                 </div>
              </div>
