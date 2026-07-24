@@ -32,7 +32,8 @@ export default function UnitImporter({ isOpen, onClose, onImport }: Props) {
           name: cleanName,
           hours: 0,       // Default start
           testsTaken: 0,  // Default start
-          avgScore: 0     // Default start
+          avgScore: 0,    // Default start
+          lastStudied: new Date().toISOString()
         };
       });
 

@@ -1,0 +1,1131 @@
+{
+  "exams": [
+    {
+      "id": "1769927430405",
+      "subject": "Molds & Tool Designing",
+      "date": "2026-02-18",
+      "time": "15:00",
+      "credits": 1,
+      "familiarity": 75,
+      "units": [],
+      "history": [
+        {
+          "date": "2026-02-01T06:30:30.405Z",
+          "score": 75
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "1769927465460",
+      "subject": "Thermal Analysis",
+      "date": "2026-02-20",
+      "time": "15:00",
+      "credits": 2,
+      "familiarity": 65,
+      "units": [
+        {
+          "id": "1770038798684",
+          "name": "MDSC REVIEW",
+          "hours": 0.5,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-02T13:26:38.684Z"
+        },
+        {
+          "id": "1770039436521",
+          "name": "MDSC REVIEW",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 80,
+          "lastStudied": "2026-02-02T13:37:16.521Z"
+        },
+        {
+          "id": "1770039512952",
+          "name": "FSDSC REVIEW",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 80,
+          "lastStudied": "2026-02-02T13:38:32.952Z"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-02-01T06:31:05.460Z",
+          "score": 65
+        },
+        {
+          "date": "2026-02-02T13:26:38.684Z",
+          "score": 65
+        },
+        {
+          "date": "2026-02-02T13:37:16.521Z",
+          "score": 69
+        },
+        {
+          "date": "2026-02-02T13:38:32.952Z",
+          "score": 73
+        }
+      ],
+      "notes": "",
+      "topics": [
+        {
+          "id": "1770039591522",
+          "name": "DSC INTRODUCTION",
+          "status": "good"
+        },
+        {
+          "id": "1770039630992",
+          "name": "TYPES (MDSC/FSDSC)",
+          "status": "good"
+        },
+        {
+          "id": "1770039636885",
+          "name": "APPLICATIONS",
+          "status": "ok"
+        },
+        {
+          "id": "1770039646470",
+          "name": "CALIBRATION",
+          "status": "ok"
+        },
+        {
+          "id": "1770039655946",
+          "name": "SIM FTIR",
+          "status": "bad"
+        },
+        {
+          "id": "1770039659809",
+          "name": "SIM TGA",
+          "status": "bad"
+        },
+        {
+          "id": "1770039662533",
+          "name": "SIM TMA",
+          "status": "bad"
+        },
+        {
+          "id": "1770039670752",
+          "name": "SIM EGS",
+          "status": "bad"
+        },
+        {
+          "id": "1770039681478",
+          "name": "SIM DMA",
+          "status": "bad"
+        }
+      ]
+    },
+    {
+      "id": "1769927490132",
+      "subject": "Polymer Blends",
+      "date": "2026-02-24",
+      "time": "15:00",
+      "credits": 2,
+      "familiarity": 70,
+      "units": [
+        {
+          "id": "1770040646745",
+          "name": "🏆 Quiz Victory",
+          "hours": 2,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-02T13:57:26.745Z"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-02-01T06:31:30.132Z",
+          "score": 70
+        },
+        {
+          "date": "2026-02-02T13:57:26.745Z",
+          "score": 71
+        }
+      ],
+      "notes": ""
+    },
+    {
+      "id": "1769927536484",
+      "subject": "Research Methodology ",
+      "date": "2026-02-27",
+      "time": "15:00",
+      "credits": 2,
+      "familiarity": 35,
+      "units": [
+        {
+          "id": "1769950161846",
+          "name": "Slide Set 1 - 2 Review (quiz) - Focused on Research methodology, Motivation and an overall idea.",
+          "hours": 0.27,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-01T12:49:21.846Z"
+        },
+        {
+          "id": "1769950179490",
+          "name": "Slide Set 1 - 2 Review (quiz)",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 65,
+          "lastStudied": "2026-02-01T12:49:39.490Z"
+        },
+        {
+          "id": "1769950247790",
+          "name": "Slide Set 1 - 2 ",
+          "hours": 1,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-01T12:50:47.790Z"
+        },
+        {
+          "id": "1769951588416",
+          "name": "Slide 3 Review - Slide 3 Review + Quiz (Hypothesis / Methodology)",
+          "hours": 0.3,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-01T13:13:08.416Z"
+        },
+        {
+          "id": "1769951609473",
+          "name": "Slide 3 Quiz",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 85,
+          "lastStudied": "2026-02-01T13:13:29.473Z"
+        },
+        {
+          "id": "1769954779284",
+          "name": "Slide 4 Research Proposal - Project Proposal Slide 4 Quiz + Review",
+          "hours": 0.3,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-01T14:06:19.284Z"
+        },
+        {
+          "id": "1769954790039",
+          "name": "Project Proposal Slide 4 Quiz ",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 87,
+          "lastStudied": "2026-02-01T14:06:30.039Z"
+        },
+        {
+          "id": "1770091264740",
+          "name": "Slide 5 Quiz + REVIEW",
+          "hours": 0.4,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-03T04:01:04.740Z"
+        },
+        {
+          "id": "1770091280834",
+          "name": "Slide 5 Quiz",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 98,
+          "lastStudied": "2026-02-03T04:01:20.834Z"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-02-01T06:32:16.484Z",
+          "score": 39
+        },
+        {
+          "date": "2026-02-01T06:33:52.523Z",
+          "score": 40
+        },
+        {
+          "date": "2026-02-01T06:33:52.955Z",
+          "score": 39
+        },
+        {
+          "date": "2026-02-01T06:33:53.038Z",
+          "score": 38
+        },
+        {
+          "date": "2026-02-01T06:33:53.204Z",
+          "score": 37
+        },
+        {
+          "date": "2026-02-01T06:33:53.734Z",
+          "score": 38
+        },
+        {
+          "date": "2026-02-01T06:33:53.966Z",
+          "score": 39
+        },
+        {
+          "date": "2026-02-01T06:34:10.816Z",
+          "score": 19
+        },
+        {
+          "date": "2026-02-01T06:34:23.708Z",
+          "score": 18
+        },
+        {
+          "date": "2026-02-01T06:34:23.775Z",
+          "score": 19
+        },
+        {
+          "date": "2026-02-01T06:34:23.809Z",
+          "score": 19
+        },
+        {
+          "date": "2026-02-01T06:34:23.843Z",
+          "score": 20
+        },
+        {
+          "date": "2026-02-01T06:34:23.878Z",
+          "score": 20
+        },
+        {
+          "date": "2026-02-01T06:34:23.915Z",
+          "score": 21
+        },
+        {
+          "date": "2026-02-01T06:34:23.954Z",
+          "score": 21
+        },
+        {
+          "date": "2026-02-01T06:34:24.024Z",
+          "score": 21
+        },
+        {
+          "date": "2026-02-01T06:34:24.073Z",
+          "score": 22
+        },
+        {
+          "date": "2026-02-01T06:34:24.099Z",
+          "score": 22
+        },
+        {
+          "date": "2026-02-01T06:34:24.157Z",
+          "score": 22
+        },
+        {
+          "date": "2026-02-01T06:34:24.207Z",
+          "score": 23
+        },
+        {
+          "date": "2026-02-01T06:34:24.233Z",
+          "score": 23
+        },
+        {
+          "date": "2026-02-01T06:34:24.372Z",
+          "score": 23
+        },
+        {
+          "date": "2026-02-01T06:34:24.488Z",
+          "score": 24
+        },
+        {
+          "date": "2026-02-01T06:34:24.637Z",
+          "score": 24
+        },
+        {
+          "date": "2026-02-01T06:34:24.737Z",
+          "score": 24
+        },
+        {
+          "date": "2026-02-01T06:34:24.836Z",
+          "score": 24
+        },
+        {
+          "date": "2026-02-01T06:34:24.903Z",
+          "score": 25
+        },
+        {
+          "date": "2026-02-01T06:34:24.947Z",
+          "score": 25
+        },
+        {
+          "date": "2026-02-01T06:34:25.383Z",
+          "score": 26
+        },
+        {
+          "date": "2026-02-01T06:34:25.427Z",
+          "score": 26
+        },
+        {
+          "date": "2026-02-01T06:34:25.471Z",
+          "score": 26
+        },
+        {
+          "date": "2026-02-01T06:34:25.565Z",
+          "score": 27
+        },
+        {
+          "date": "2026-02-01T06:34:25.608Z",
+          "score": 27
+        },
+        {
+          "date": "2026-02-01T06:34:25.682Z",
+          "score": 27
+        },
+        {
+          "date": "2026-02-01T06:34:25.714Z",
+          "score": 28
+        },
+        {
+          "date": "2026-02-01T06:34:25.750Z",
+          "score": 28
+        },
+        {
+          "date": "2026-02-01T06:34:25.799Z",
+          "score": 29
+        },
+        {
+          "date": "2026-02-01T06:34:25.851Z",
+          "score": 30
+        },
+        {
+          "date": "2026-02-01T06:34:25.902Z",
+          "score": 30
+        },
+        {
+          "date": "2026-02-01T06:34:25.954Z",
+          "score": 32
+        },
+        {
+          "date": "2026-02-01T06:34:26.007Z",
+          "score": 33
+        },
+        {
+          "date": "2026-02-01T06:34:26.065Z",
+          "score": 33
+        },
+        {
+          "date": "2026-02-01T06:34:26.122Z",
+          "score": 33
+        },
+        {
+          "date": "2026-02-01T06:34:26.173Z",
+          "score": 34
+        },
+        {
+          "date": "2026-02-01T06:34:26.216Z",
+          "score": 35
+        },
+        {
+          "date": "2026-02-01T06:34:26.260Z",
+          "score": 35
+        },
+        {
+          "date": "2026-02-01T06:34:26.305Z",
+          "score": 36
+        },
+        {
+          "date": "2026-02-01T06:34:26.378Z",
+          "score": 36
+        },
+        {
+          "date": "2026-02-01T06:34:26.424Z",
+          "score": 36
+        },
+        {
+          "date": "2026-02-01T06:34:26.472Z",
+          "score": 37
+        },
+        {
+          "date": "2026-02-01T06:34:27.240Z",
+          "score": 36
+        },
+        {
+          "date": "2026-02-01T06:34:27.299Z",
+          "score": 32
+        },
+        {
+          "date": "2026-02-01T06:34:27.363Z",
+          "score": 29
+        },
+        {
+          "date": "2026-02-01T06:34:27.430Z",
+          "score": 28
+        },
+        {
+          "date": "2026-02-01T06:34:27.505Z",
+          "score": 26
+        },
+        {
+          "date": "2026-02-01T06:34:27.580Z",
+          "score": 22
+        },
+        {
+          "date": "2026-02-01T06:34:27.665Z",
+          "score": 21
+        },
+        {
+          "date": "2026-02-01T06:34:27.750Z",
+          "score": 20
+        },
+        {
+          "date": "2026-02-01T06:34:27.827Z",
+          "score": 20
+        },
+        {
+          "date": "2026-02-01T06:34:27.884Z",
+          "score": 19
+        },
+        {
+          "date": "2026-02-01T06:34:27.947Z",
+          "score": 19
+        },
+        {
+          "date": "2026-02-01T06:34:28.007Z",
+          "score": 19
+        },
+        {
+          "date": "2026-02-01T06:34:28.401Z",
+          "score": 18
+        },
+        {
+          "date": "2026-02-01T06:37:11.955Z",
+          "score": 41
+        },
+        {
+          "date": "2026-02-01T06:37:55.639Z",
+          "score": 39
+        },
+        {
+          "date": "2026-02-01T06:38:22.419Z",
+          "score": 40
+        },
+        {
+          "date": "2026-02-01T06:38:38.910Z",
+          "score": 42
+        },
+        {
+          "date": "2026-02-01T06:38:39.010Z",
+          "score": 44
+        },
+        {
+          "date": "2026-02-01T06:38:39.276Z",
+          "score": 45
+        },
+        {
+          "date": "2026-02-01T06:39:15.733Z",
+          "score": 43
+        },
+        {
+          "date": "2026-02-01T06:39:15.810Z",
+          "score": 42
+        },
+        {
+          "date": "2026-02-01T06:39:15.891Z",
+          "score": 40
+        },
+        {
+          "date": "2026-02-01T06:39:15.975Z",
+          "score": 39
+        },
+        {
+          "date": "2026-02-01T06:39:16.058Z",
+          "score": 38
+        },
+        {
+          "date": "2026-02-01T06:39:16.149Z",
+          "score": 37
+        },
+        {
+          "date": "2026-02-01T06:39:16.330Z",
+          "score": 36
+        },
+        {
+          "date": "2026-02-01T06:39:16.444Z",
+          "score": 35
+        },
+        {
+          "date": "2026-02-01T06:39:16.543Z",
+          "score": 34
+        },
+        {
+          "date": "2026-02-01T06:39:16.744Z",
+          "score": 33
+        },
+        {
+          "date": "2026-02-01T06:39:16.844Z",
+          "score": 32
+        },
+        {
+          "date": "2026-02-01T06:39:17.043Z",
+          "score": 31
+        },
+        {
+          "date": "2026-02-01T06:39:17.457Z",
+          "score": 30
+        },
+        {
+          "date": "2026-02-01T06:39:17.773Z",
+          "score": 29
+        },
+        {
+          "date": "2026-02-01T06:39:18.385Z",
+          "score": 30
+        },
+        {
+          "date": "2026-02-01T06:52:01.360Z",
+          "score": 29
+        },
+        {
+          "date": "2026-02-01T07:10:40.952Z",
+          "score": 29
+        },
+        {
+          "date": "2026-02-01T12:49:21.846Z",
+          "score": 29
+        },
+        {
+          "date": "2026-02-01T12:49:39.490Z",
+          "score": 32
+        },
+        {
+          "date": "2026-02-01T12:49:47.815Z",
+          "score": 33
+        },
+        {
+          "date": "2026-02-01T12:50:47.790Z",
+          "score": 34
+        },
+        {
+          "date": "2026-02-01T13:13:08.416Z",
+          "score": 34
+        },
+        {
+          "date": "2026-02-01T13:13:29.473Z",
+          "score": 38
+        },
+        {
+          "date": "2026-02-01T13:13:47.311Z",
+          "score": 39
+        },
+        {
+          "date": "2026-02-01T13:13:48.322Z",
+          "score": 40
+        },
+        {
+          "date": "2026-02-01T13:14:53.229Z",
+          "score": 41
+        },
+        {
+          "date": "2026-02-01T13:14:53.293Z",
+          "score": 45
+        },
+        {
+          "date": "2026-02-01T13:14:53.355Z",
+          "score": 57
+        },
+        {
+          "date": "2026-02-01T13:14:53.417Z",
+          "score": 59
+        },
+        {
+          "date": "2026-02-01T13:14:53.477Z",
+          "score": 60
+        },
+        {
+          "date": "2026-02-01T13:14:53.611Z",
+          "score": 61
+        },
+        {
+          "date": "2026-02-01T13:14:53.661Z",
+          "score": 63
+        },
+        {
+          "date": "2026-02-01T13:14:53.711Z",
+          "score": 64
+        },
+        {
+          "date": "2026-02-01T13:14:53.877Z",
+          "score": 65
+        },
+        {
+          "date": "2026-02-01T13:14:54.027Z",
+          "score": 66
+        },
+        {
+          "date": "2026-02-01T13:14:54.077Z",
+          "score": 67
+        },
+        {
+          "date": "2026-02-01T13:14:54.126Z",
+          "score": 68
+        },
+        {
+          "date": "2026-02-01T13:14:54.307Z",
+          "score": 69
+        },
+        {
+          "date": "2026-02-01T13:14:54.456Z",
+          "score": 70
+        },
+        {
+          "date": "2026-02-01T13:14:54.519Z",
+          "score": 73
+        },
+        {
+          "date": "2026-02-01T13:14:54.585Z",
+          "score": 75
+        },
+        {
+          "date": "2026-02-01T13:14:54.721Z",
+          "score": 76
+        },
+        {
+          "date": "2026-02-01T13:15:00.790Z",
+          "score": 75
+        },
+        {
+          "date": "2026-02-01T13:15:00.873Z",
+          "score": 74
+        },
+        {
+          "date": "2026-02-01T13:15:00.937Z",
+          "score": 72
+        },
+        {
+          "date": "2026-02-01T13:15:01.006Z",
+          "score": 70
+        },
+        {
+          "date": "2026-02-01T13:15:01.092Z",
+          "score": 67
+        },
+        {
+          "date": "2026-02-01T13:15:01.161Z",
+          "score": 65
+        },
+        {
+          "date": "2026-02-01T13:15:01.337Z",
+          "score": 64
+        },
+        {
+          "date": "2026-02-01T13:15:01.390Z",
+          "score": 63
+        },
+        {
+          "date": "2026-02-01T13:15:01.445Z",
+          "score": 62
+        },
+        {
+          "date": "2026-02-01T13:15:01.619Z",
+          "score": 61
+        },
+        {
+          "date": "2026-02-01T13:15:01.673Z",
+          "score": 60
+        },
+        {
+          "date": "2026-02-01T13:15:01.728Z",
+          "score": 59
+        },
+        {
+          "date": "2026-02-01T13:15:01.868Z",
+          "score": 58
+        },
+        {
+          "date": "2026-02-01T13:15:01.983Z",
+          "score": 57
+        },
+        {
+          "date": "2026-02-01T13:15:02.763Z",
+          "score": 56
+        },
+        {
+          "date": "2026-02-01T13:15:02.944Z",
+          "score": 55
+        },
+        {
+          "date": "2026-02-01T13:15:12.196Z",
+          "score": 54
+        },
+        {
+          "date": "2026-02-01T13:15:12.329Z",
+          "score": 53
+        },
+        {
+          "date": "2026-02-01T13:15:12.594Z",
+          "score": 52
+        },
+        {
+          "date": "2026-02-01T13:15:13.025Z",
+          "score": 51
+        },
+        {
+          "date": "2026-02-01T13:15:13.439Z",
+          "score": 50
+        },
+        {
+          "date": "2026-02-01T13:15:13.589Z",
+          "score": 49
+        },
+        {
+          "date": "2026-02-01T13:15:13.705Z",
+          "score": 48
+        },
+        {
+          "date": "2026-02-01T13:15:14.136Z",
+          "score": 49
+        },
+        {
+          "date": "2026-02-01T13:15:14.235Z",
+          "score": 50
+        },
+        {
+          "date": "2026-02-01T13:24:20.848Z",
+          "score": 49
+        },
+        {
+          "date": "2026-02-01T13:24:20.980Z",
+          "score": 48
+        },
+        {
+          "date": "2026-02-01T13:24:21.312Z",
+          "score": 47
+        },
+        {
+          "date": "2026-02-01T13:24:22.473Z",
+          "score": 46
+        },
+        {
+          "date": "2026-02-01T13:24:22.705Z",
+          "score": 45
+        },
+        {
+          "date": "2026-02-01T13:24:23.185Z",
+          "score": 44
+        },
+        {
+          "date": "2026-02-01T13:24:23.401Z",
+          "score": 43
+        },
+        {
+          "date": "2026-02-01T14:06:19.284Z",
+          "score": 43
+        },
+        {
+          "date": "2026-02-01T14:06:30.039Z",
+          "score": 48
+        },
+        {
+          "date": "2026-02-03T03:35:36.634Z",
+          "score": 49
+        },
+        {
+          "date": "2026-02-03T04:01:04.740Z",
+          "score": 48
+        },
+        {
+          "date": "2026-02-03T04:01:20.834Z",
+          "score": 53
+        }
+      ],
+      "notes": "",
+      "topics": [
+        {
+          "id": "1769929750259",
+          "name": "1. Epistemological Foundations",
+          "status": "good"
+        },
+        {
+          "id": "1769929766531",
+          "name": "2. The Scientific Method & Statistical Logic",
+          "status": "good"
+        },
+        {
+          "id": "1769929777079",
+          "name": "3. The Operational Research Process",
+          "status": "ok"
+        },
+        {
+          "id": "1769929788349",
+          "name": "4. Structural Artifacts (Documents & Proposals)",
+          "status": "bad"
+        },
+        {
+          "id": "1769929794936",
+          "name": "5. Communication & Visualization",
+          "status": "bad"
+        },
+        {
+          "id": "1769929802307",
+          "name": "6. The Gatekeeping Process",
+          "status": "bad"
+        }
+      ]
+    },
+    {
+      "id": "1769927570785",
+      "subject": "Polymer Waste",
+      "date": "2026-03-03",
+      "time": "15:00",
+      "credits": 2,
+      "familiarity": 75,
+      "units": [],
+      "history": [
+        {
+          "date": "2026-02-01T06:32:50.785Z",
+          "score": 45
+        },
+        {
+          "date": "2026-02-01T13:39:00.568Z",
+          "score": 46
+        },
+        {
+          "date": "2026-02-01T13:39:00.647Z",
+          "score": 49
+        },
+        {
+          "date": "2026-02-01T13:39:00.733Z",
+          "score": 50
+        },
+        {
+          "date": "2026-02-01T13:39:00.806Z",
+          "score": 51
+        },
+        {
+          "date": "2026-02-01T13:39:00.878Z",
+          "score": 52
+        },
+        {
+          "date": "2026-02-01T13:39:01.099Z",
+          "score": 53
+        },
+        {
+          "date": "2026-02-01T13:39:01.662Z",
+          "score": 54
+        },
+        {
+          "date": "2026-02-01T13:39:02.076Z",
+          "score": 55
+        },
+        {
+          "date": "2026-02-01T13:39:03.402Z",
+          "score": 56
+        },
+        {
+          "date": "2026-02-01T13:39:03.983Z",
+          "score": 57
+        },
+        {
+          "date": "2026-02-01T13:39:04.663Z",
+          "score": 58
+        },
+        {
+          "date": "2026-02-01T13:39:05.809Z",
+          "score": 59
+        },
+        {
+          "date": "2026-02-01T13:39:06.023Z",
+          "score": 60
+        },
+        {
+          "date": "2026-02-01T13:39:13.533Z",
+          "score": 61
+        },
+        {
+          "date": "2026-02-01T13:39:13.609Z",
+          "score": 63
+        },
+        {
+          "date": "2026-02-01T13:39:13.686Z",
+          "score": 64
+        },
+        {
+          "date": "2026-02-01T13:39:13.763Z",
+          "score": 66
+        },
+        {
+          "date": "2026-02-01T13:39:13.840Z",
+          "score": 67
+        },
+        {
+          "date": "2026-02-01T13:39:13.917Z",
+          "score": 68
+        },
+        {
+          "date": "2026-02-01T13:39:13.993Z",
+          "score": 70
+        },
+        {
+          "date": "2026-02-01T13:39:14.129Z",
+          "score": 71
+        },
+        {
+          "date": "2026-02-01T13:39:14.544Z",
+          "score": 72
+        },
+        {
+          "date": "2026-02-01T13:39:14.676Z",
+          "score": 73
+        },
+        {
+          "date": "2026-02-01T13:39:15.058Z",
+          "score": 74
+        },
+        {
+          "date": "2026-02-01T13:39:16.251Z",
+          "score": 75
+        },
+        {
+          "date": "2026-02-01T13:39:16.328Z",
+          "score": 77
+        },
+        {
+          "date": "2026-02-01T13:39:16.733Z",
+          "score": 76
+        },
+        {
+          "date": "2026-02-01T13:39:17.677Z",
+          "score": 75
+        },
+        {
+          "date": "2026-02-03T03:36:35.081Z",
+          "score": 76
+        }
+      ],
+      "notes": "",
+      "topics": [
+        {
+          "id": "1770127211732",
+          "name": "1. Green Chemistry and Sustainable Polymer Design",
+          "status": "bad"
+        },
+        {
+          "id": "1770127222856",
+          "name": "2. Waste Treatment Technologies",
+          "status": "bad"
+        },
+        {
+          "id": "1770127235276",
+          "name": "3. Landfilling and Disposal",
+          "status": "bad"
+        },
+        {
+          "id": "1770127245152",
+          "name": "4. Polymer Degradation Mechanisms",
+          "status": "bad"
+        },
+        {
+          "id": "1770127256811",
+          "name": "5. Strategic Waste Management and Policy",
+          "status": "bad"
+        },
+        {
+          "id": "1770127267364",
+          "name": "6. Waste Characterization and Classification",
+          "status": "bad"
+        },
+        {
+          "id": "1770127275732",
+          "name": "7. Environmental Impacts and Microplastics",
+          "status": "bad"
+        }
+      ]
+    },
+    {
+      "id": "1769927607772",
+      "subject": "Polymer Testing",
+      "date": "2026-03-09",
+      "time": "14:03",
+      "credits": 3,
+      "familiarity": 75,
+      "units": [
+        {
+          "id": "1770005029355",
+          "name": "Impact Testing Quiz",
+          "hours": 0.3,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-02T04:03:49.355Z"
+        },
+        {
+          "id": "1770005054707",
+          "name": "Impact Testing Quiz",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 85,
+          "lastStudied": "2026-02-02T04:04:14.707Z"
+        },
+        {
+          "id": "1770006999771",
+          "name": "Tear Testing Quiz",
+          "hours": 0.4,
+          "testsTaken": 0,
+          "avgScore": 0,
+          "lastStudied": "2026-02-02T04:36:39.771Z"
+        },
+        {
+          "id": "1770007020059",
+          "name": "Tear Testing Quiz",
+          "hours": 0,
+          "testsTaken": 1,
+          "avgScore": 80,
+          "lastStudied": "2026-02-02T04:37:00.059Z"
+        }
+      ],
+      "history": [
+        {
+          "date": "2026-02-01T06:33:27.772Z",
+          "score": 75
+        },
+        {
+          "date": "2026-02-02T04:03:49.355Z",
+          "score": 75
+        },
+        {
+          "date": "2026-02-02T04:04:14.707Z",
+          "score": 79
+        },
+        {
+          "date": "2026-02-02T04:36:39.771Z",
+          "score": 80
+        },
+        {
+          "date": "2026-02-02T04:37:00.059Z",
+          "score": 84
+        }
+      ],
+      "notes": "",
+      "topics": [
+        {
+          "id": "1770003426589",
+          "name": "Mechanical Properties",
+          "status": "ok"
+        },
+        {
+          "id": "1770003442677",
+          "name": "Thermal Properties",
+          "status": "ok"
+        },
+        {
+          "id": "1770003450461",
+          "name": "Electrical Properties",
+          "status": "ok"
+        },
+        {
+          "id": "1770003462021",
+          "name": "Environmental and Chemical Properties",
+          "status": "bad"
+        },
+        {
+          "id": "1770003479181",
+          "name": "Optical Properties",
+          "status": "ok"
+        },
+        {
+          "id": "1770003486981",
+          "name": "Testing Framework and Quality Control",
+          "status": "ok"
+        }
+      ]
+    }
+  ],
+  "quiz": {
+    "date": "",
+    "count": 0
+  },
+  "settings": {
+    "darkMode": false
+  }
+}

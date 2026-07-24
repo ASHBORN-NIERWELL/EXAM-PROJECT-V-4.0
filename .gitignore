@@ -45,3 +45,6 @@ next-env.d.ts
 data.json
 storage.json
 *.db
+
+# Node binaries
+.node/
