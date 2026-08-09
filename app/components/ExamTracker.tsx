@@ -314,7 +314,7 @@ export default function ExamTracker() {
         {activeTab === 'timetable' && (
           <div className="space-y-6 animate-in fade-in duration-500">
              <ExamInputForm onAdd={handleAddExam} />
-             <TimetableView exams={exams} />
+             <TimetableView exams={exams} onUpdateExam={handleUpdateExam} />
           </div>
         )}
       </div>
