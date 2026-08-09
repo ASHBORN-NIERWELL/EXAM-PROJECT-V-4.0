@@ -39,6 +39,7 @@ type Tab = 'dashboard' | 'timetable' | 'weekly-plan' | 'focus-studio';
 
 export default function ExamTracker() {
   const [exams, setExams] = useState<Exam[]>([]);
+  const [completedPlanBlocks, setCompletedPlanBlocks] = useState<string[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [activeTab, setActiveTab] = useState<Tab>('dashboard');
@@ -72,6 +73,7 @@ export default function ExamTracker() {
             if (Array.isArray(data.exams)) setExams(data.exams);
             else setExams(INITIAL_DATA);
             if (data.settings && data.settings.darkMode !== undefined) setDarkMode(data.settings.darkMode);
+            if (Array.isArray(data.completedPlanBlocks)) setCompletedPlanBlocks(data.completedPlanBlocks);
         } else {
             setExams(INITIAL_DATA);
         }
@@ -92,7 +94,7 @@ export default function ExamTracker() {
       try {
         const docRef = doc(db, 'users', user.uid);
         // Save exams and settings, keeping the profile data intact if possible, though merge is better
-        await setDoc(docRef, { exams, settings: { darkMode } }, { merge: true });
+        await setDoc(docRef, { exams, settings: { darkMode }, completedPlanBlocks }, { merge: true });
       } catch (error) { 
           console.error("Firebase save error:", error);
           showToast("Failed to save data!", "error"); 
@@ -101,7 +103,7 @@ export default function ExamTracker() {
     };
     const timeoutId = setTimeout(() => saveData(), 1000); 
     return () => clearTimeout(timeoutId);
-  }, [exams, darkMode, isLoaded, user]);
+  }, [exams, darkMode, completedPlanBlocks, isLoaded, user]);
 
   const handleSmartFocus = (id: string) => {
     setExpandedExamId(id);
@@ -304,7 +306,11 @@ export default function ExamTracker() {
         )}
 
         {activeTab === 'weekly-plan' && (
-          <WeeklyPlanTab exams={exams} />
+          <WeeklyPlanTab 
+            exams={exams} 
+            completedBlocks={completedPlanBlocks} 
+            setCompletedBlocks={setCompletedPlanBlocks} 
+          />
         )}
 
         {activeTab === 'focus-studio' && (

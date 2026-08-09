@@ -1,16 +1,19 @@
 'use client';
 
-import React, { useMemo, useState } from 'react';
+import React, { useMemo } from 'react';
 import { CalendarDays, CheckCircle2, Circle } from 'lucide-react';
+import { format } from 'date-fns';
 import { Exam } from '../types';
 import { calculateUrgency } from '../utils';
 
 type Props = {
   exams: Exam[];
+  completedBlocks: string[];
+  setCompletedBlocks: React.Dispatch<React.SetStateAction<string[]>>;
 };
 
-export default function WeeklyPlanTab({ exams }: Props) {
-  const [completedBlocks, setCompletedBlocks] = useState<Set<string>>(new Set());
+export default function WeeklyPlanTab({ exams, completedBlocks, setCompletedBlocks }: Props) {
+  const completedBlocksSet = useMemo(() => new Set(completedBlocks), [completedBlocks]);
 
   // Generate the 7-day plan
   const plan = useMemo(() => {
@@ -20,6 +23,7 @@ export default function WeeklyPlanTab({ exams }: Props) {
     for (let i = 0; i < 7; i++) {
       const date = new Date();
       date.setDate(date.getDate() + i);
+      const dateString = format(date, 'yyyy-MM-dd');
       
       // Select 2 subjects to interleave
       // If we have enough exams, mix them up.
@@ -27,7 +31,7 @@ export default function WeeklyPlanTab({ exams }: Props) {
       let secondary = sortedExams.length > 1 ? sortedExams[(i + 1) % sortedExams.length] : null;
 
       days.push({
-        id: `day-${i}`,
+        id: dateString,
         date: date,
         dayName: date.toLocaleDateString('en-US', { weekday: 'long' }),
         shortDate: date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
@@ -40,10 +44,11 @@ export default function WeeklyPlanTab({ exams }: Props) {
 
   const toggleBlock = (blockId: string) => {
     setCompletedBlocks(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(blockId)) newSet.delete(blockId);
-      else newSet.add(blockId);
-      return newSet;
+      if (prev.includes(blockId)) {
+        return prev.filter(id => id !== blockId);
+      } else {
+        return [...prev, blockId];
+      }
     });
   };
 
@@ -79,8 +84,8 @@ export default function WeeklyPlanTab({ exams }: Props) {
 
                 <div className="space-y-3">
                     {day.blocks.map((exam, index) => {
-                        const blockId = `${day.id}-block-${index}`;
-                        const isDone = completedBlocks.has(blockId);
+                        const blockId = `${day.id}-${exam.id}-${index}`;
+                        const isDone = completedBlocksSet.has(blockId);
                         
                         return (
                             <button 
