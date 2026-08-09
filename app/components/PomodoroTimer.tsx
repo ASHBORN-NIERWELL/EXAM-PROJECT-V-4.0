@@ -3,6 +3,8 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { Play, Pause, Save, X, FileText, RotateCcw } from 'lucide-react';
 
+import confetti from 'canvas-confetti';
+
 type Props = {
   subjectName: string;
   isOpen: boolean;
@@ -73,6 +75,14 @@ export default function PomodoroTimer({ subjectName, isOpen, onClose, onSaveSess
     const finalName = unitName.trim() || `Focus Session (${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })})`;
 
     if (minutes > 0) {
+        // Trigger confetti!
+        confetti({
+          particleCount: 150,
+          spread: 70,
+          origin: { y: 0.6 },
+          colors: ['#6366f1', '#10b981', '#f59e0b', '#ec4899']
+        });
+        
         onSaveSession(finalName, minutes, sessionDetails);
     }
     onClose();

@@ -6,6 +6,8 @@ import { format } from 'date-fns';
 import { Exam } from '../types';
 import { calculateUrgency } from '../utils';
 
+import confetti from 'canvas-confetti';
+
 type Props = {
   exams: Exam[];
   completedBlocks: string[];
@@ -47,6 +49,13 @@ export default function WeeklyPlanTab({ exams, completedBlocks, setCompletedBloc
       if (prev.includes(blockId)) {
         return prev.filter(id => id !== blockId);
       } else {
+        // Trigger small confetti burst
+        confetti({
+          particleCount: 50,
+          spread: 45,
+          origin: { y: 0.8 },
+          colors: ['#10b981', '#3b82f6', '#f59e0b']
+        });
         return [...prev, blockId];
       }
     });
