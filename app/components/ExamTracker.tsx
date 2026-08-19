@@ -14,6 +14,7 @@ import ToastManager, { type Toast } from './ToastManager';
 import CharacterEvolution from './CharacterEvolution'; 
 import ProfileModal from './ProfileModal'; 
 import AIStudyAssistantModal from './AIStudyAssistantModal';
+import AIPerformanceWidget from './AIPerformanceWidget';
 import { analyticsTracker, useAnalyticsPageView } from '../analytics';
 import { cn, calculatePreparedness } from '../utils';
 import { db } from '../firebase';
@@ -189,6 +190,12 @@ export default function ExamTracker() {
     analyticsTracker.switchTab(tab);
   };
 
+  const handleStartFocusFromAI = (subjectName: string) => {
+    setActiveTab('focus-studio');
+    analyticsTracker.switchTab('focus-studio');
+    showToast(`Loaded "${subjectName}" into Focus Studio!`, 'info');
+  };
+
   const handleToggleTheme = () => {
     const nextDark = !darkMode;
     setDarkMode(nextDark);
@@ -302,8 +309,11 @@ export default function ExamTracker() {
         </header>
 
         {activeTab === 'dashboard' && (
-          <div className="space-y-10 animate-in fade-in slide-in-from-bottom-4 duration-500">
+          <div className="space-y-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
               <NextExamWidget exams={exams} onOpenExam={handleSmartFocus} />
+              
+              {/* AI High-Yield Performance Telemetry & Diagnostic */}
+              <AIPerformanceWidget exams={exams} onStartFocusSession={handleStartFocusFromAI} />
               
               <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
                   <div className="lg:col-span-2 space-y-6">

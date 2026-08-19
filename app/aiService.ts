@@ -2,7 +2,8 @@
 'use client';
 
 import { GoogleGenerativeAI } from '@google/generative-ai';
-import { Exam } from './types';
+import { differenceInDays, parseISO } from 'date-fns';
+import { Exam, PerformanceEvaluation, SubjectDiagnostic, ActionPrescription } from './types';
 import { calculatePreparedness, calculateUrgency } from './utils';
 
 // Priority order for Gemini models with auto-fallback
@@ -73,7 +74,159 @@ async function generateContentWithFallback(prompt: string): Promise<string> {
 }
 
 /**
- * 1. Generate High-Yield Study Summary & Revision Notes
+ * 1. High-Yield Performance Data Evaluation Engine
+ */
+export async function generatePerformanceEvaluation(exams: Exam[]): Promise<PerformanceEvaluation> {
+  if (!exams || exams.length === 0) {
+    return {
+      overallHealthScore: 0,
+      overallStatus: 'Critical',
+      executiveSummary: 'No active subjects found. Add your upcoming exams to unlock full AI high-yield evaluation.',
+      subjectDiagnostics: [],
+      todayPrescription: [],
+      memoryDecayAlerts: ['Add your syllabus to track Ebbinghaus forgetting curve decay.'],
+      cognitiveStrategy: 'Start by importing your syllabus and scheduling focus blocks.',
+      evaluatedAt: new Date().toISOString()
+    };
+  }
+
+  // Pre-calculate quantitative metrics
+  const telemetryData = exams.map(exam => {
+    const prep = calculatePreparedness(exam);
+    const urgency = calculateUrgency(exam);
+    
+    // Days left calculation
+    let daysLeft = 99;
+    if (exam.date) {
+      try {
+        daysLeft = Math.max(0, differenceInDays(parseISO(exam.date), new Date()));
+      } catch (e) {
+        daysLeft = 99;
+      }
+    }
+
+    // Memory retention calculation (Ebbinghaus curve estimation)
+    let retention = 0;
+    let daysSinceLast = 999;
+    if (exam.units && exam.units.length > 0) {
+      const lastDates = exam.units.filter(u => u.lastStudied).map(u => new Date(u.lastStudied).getTime());
+      if (lastDates.length > 0) {
+        const mostRecent = Math.max(...lastDates);
+        daysSinceLast = differenceInDays(new Date(), new Date(mostRecent));
+        retention = Math.max(0, 100 - (daysSinceLast * 10));
+      }
+    }
+
+    const totalHours = exam.units ? exam.units.reduce((acc, u) => acc + (u.hours || 0), 0) : 0;
+    const avgTestScore = exam.units && exam.units.length > 0
+      ? Math.round(exam.units.reduce((acc, u) => acc + (u.avgScore || 0), 0) / exam.units.length)
+      : 0;
+
+    const topicGaps = exam.topics ? exam.topics.filter(t => t.status === 'bad').map(t => t.name) : [];
+
+    return {
+      subject: exam.subject,
+      credits: exam.credits || 3,
+      daysLeft,
+      preparednessPercentage: prep,
+      familiarity: exam.familiarity,
+      urgencyScore: urgency,
+      memoryRetentionPercentage: retention,
+      daysSinceLastStudied: daysSinceLast === 999 ? 'Never' : `${daysSinceLast} days ago`,
+      totalHoursLogged: totalHours,
+      averageTestScore: avgTestScore,
+      unresolvedWeakTopics: topicGaps
+    };
+  });
+
+  const prompt = `
+You are an expert psychometrician, academic performance analyst, and cognitive science specialist.
+Perform a deep, high-yield evaluation of this student's exam preparation metrics:
+
+Telemetry Data:
+${JSON.stringify(telemetryData, null, 2)}
+
+Evaluate the data using:
+- **Ebbinghaus Forgetting Curve**: Identify knowledge decay risks.
+- **Cognitive Load & Urgency**: Prioritize low preparedness with near deadlines.
+- **High-Yield Pareto Principle**: Pinpoint the 20% effort that yields 80% score increase.
+
+Return ONLY a valid, raw JSON object with this exact structure (NO markdown code blocks, no backticks):
+{
+  "overallHealthScore": 72,
+  "overallStatus": "Moderate",
+  "executiveSummary": "2-sentence high-impact overview of their readiness, biggest strength, and highest vulnerability.",
+  "subjectDiagnostics": [
+    {
+      "subject": "Subject Name",
+      "expectedGrade": "Predicted Grade (e.g. A, B+, C-)",
+      "readinessPercentage": 65,
+      "riskLevel": "Low" | "Medium" | "High" | "Critical",
+      "highYieldFocus": "Specific key area to focus on for biggest score bump",
+      "urgentGap": "Main weakness or decay issue"
+    }
+  ],
+  "todayPrescription": [
+    {
+      "subject": "Subject Name",
+      "recommendedMinutes": 45,
+      "actionTitle": "Specific study/practice action",
+      "rationale": "High-yield cognitive rationale"
+    }
+  ],
+  "memoryDecayAlerts": [
+    "Alert 1 regarding memory decay or unstudied subjects"
+  ],
+  "cognitiveStrategy": "One tailored study technique (e.g., Active Recall, Feynman Technique, Interleaved Practice) suited for today's workload."
+}
+Ensure "overallStatus" is one of ["Critical", "At Risk", "Moderate", "Strong", "Elite"].
+Ensure each subjectDiagnostic riskLevel is one of ["Low", "Medium", "High", "Critical"].
+`;
+
+  try {
+    const text = await generateContentWithFallback(prompt);
+    const cleanJson = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+    const parsed = JSON.parse(cleanJson);
+    return {
+      ...parsed,
+      evaluatedAt: new Date().toISOString()
+    };
+  } catch (err) {
+    console.error('Failed to parse AI Performance Diagnostic JSON:', err);
+    
+    // Deterministic High-Yield Fallback
+    const avgPrep = Math.round(telemetryData.reduce((acc, t) => acc + t.preparednessPercentage, 0) / telemetryData.length);
+    const criticalSubject = telemetryData.sort((a, b) => b.urgencyScore - a.urgencyScore)[0];
+
+    return {
+      overallHealthScore: avgPrep,
+      overallStatus: avgPrep > 75 ? 'Strong' : avgPrep > 50 ? 'Moderate' : 'At Risk',
+      executiveSummary: `Current academic preparedness is tracked at ${avgPrep}%. ${criticalSubject ? `Top priority is ${criticalSubject.subject} with ${criticalSubject.daysLeft} days remaining.` : 'Maintain consistent revision cadence.'}`,
+      subjectDiagnostics: telemetryData.map(t => ({
+        subject: t.subject,
+        expectedGrade: t.preparednessPercentage > 85 ? 'A' : t.preparednessPercentage > 70 ? 'B+' : t.preparednessPercentage > 50 ? 'B-' : 'C (At Risk)',
+        readinessPercentage: t.preparednessPercentage,
+        riskLevel: t.preparednessPercentage < 50 || t.daysLeft < 5 ? 'Critical' : t.preparednessPercentage < 70 ? 'Medium' : 'Low',
+        highYieldFocus: t.unresolvedWeakTopics.length > 0 ? t.unresolvedWeakTopics.join(', ') : 'Practice unit test problems',
+        urgentGap: t.memoryRetentionPercentage < 40 ? 'Severe memory decay - review needed' : `${100 - t.preparednessPercentage}% syllabus gap`
+      })),
+      todayPrescription: criticalSubject ? [
+        {
+          subject: criticalSubject.subject,
+          recommendedMinutes: 50,
+          actionTitle: `Active Recall & Unit Practice on ${criticalSubject.subject}`,
+          rationale: 'Addresses highest urgency weight to prevent forgetting curve drop.'
+        }
+      ] : [],
+      memoryDecayAlerts: telemetryData.filter(t => t.memoryRetentionPercentage < 40).map(t => `${t.subject} has reached critical memory decay (${t.memoryRetentionPercentage}% retention).`),
+      cognitiveStrategy: 'Implement Active Recall and spaced Pomodoro blocks to maximize knowledge retention.',
+      evaluatedAt: new Date().toISOString()
+    };
+  }
+}
+
+/**
+ * 2. Generate High-Yield Study Summary & Revision Notes
  */
 export async function generateStudyNotes(subject: string, unitName?: string, topics: string[] = []): Promise<string> {
   const topicsList = topics.length > 0 ? topics.join(', ') : 'All key syllabus topics';
@@ -101,7 +254,7 @@ Keep the explanations clear, concise, and optimized for rapid student revision.
 }
 
 /**
- * 2. Generate Interactive Practice Quiz Questions
+ * 3. Generate Interactive Practice Quiz Questions
  */
 export interface QuizQuestion {
   question: string;
@@ -141,8 +294,6 @@ Ensure each question has exactly 4 options and difficulty is one of ["Easy", "Me
 `;
 
   const text = await generateContentWithFallback(prompt);
-  
-  // Clean JSON output in case markdown code fences are present
   const cleanJson = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
   try {
     const parsed = JSON.parse(cleanJson);
@@ -153,7 +304,6 @@ Ensure each question has exactly 4 options and difficulty is one of ["Easy", "Me
     console.error('Failed to parse AI quiz JSON:', cleanJson, e);
   }
 
-  // Fallback if parsing fails
   return [
     {
       question: `Which fundamental principle is most critical for ${subject}?`,
@@ -166,7 +316,7 @@ Ensure each question has exactly 4 options and difficulty is one of ["Easy", "Me
 }
 
 /**
- * 3. Generate Personalized AI Study Strategy & Revision Schedule
+ * 4. Generate Personalized AI Study Strategy & Revision Schedule
  */
 export async function generateSmartStudyStrategy(exams: Exam[]): Promise<string> {
   const examSummaries = exams.map(e => {
@@ -195,7 +345,7 @@ Provide an actionable, realistic, and inspiring study strategy in Markdown:
 }
 
 /**
- * 4. Ask AI Academic Tutor
+ * 5. Ask AI Academic Tutor
  */
 export async function askAITutor(
   subject: string,
