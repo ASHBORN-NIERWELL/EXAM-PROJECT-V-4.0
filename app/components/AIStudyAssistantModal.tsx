@@ -204,7 +204,7 @@ export default function AIStudyAssistantModal({ isOpen, onClose, exams }: Props)
                   Firebase AI Study Copilot
                 </h3>
                 <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-900/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
-                  Free Tier (Gemini Flash)
+                  Free Tier (Gemini 3.7 Flash)
                 </span>
               </div>
               <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">

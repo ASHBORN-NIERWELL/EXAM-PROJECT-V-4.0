@@ -5,6 +5,9 @@ import { GoogleGenerativeAI } from '@google/generative-ai';
 import { Exam } from './types';
 import { calculatePreparedness, calculateUrgency } from './utils';
 
+// Priority order for Gemini models with auto-fallback
+const GEMINI_MODELS = ['gemini-3.6-flash', 'gemini-3.7-flash', 'gemini-flash-latest'];
+
 // Helper to get active Gemini API key from env or localStorage
 export function getGeminiApiKey(): string {
   if (typeof window !== 'undefined') {
@@ -40,23 +43,39 @@ export function formatGeminiError(err: any): string {
   return msg || 'An error occurred while communicating with Gemini AI.';
 }
 
-function getGenerativeModel(modelName: string = 'gemini-1.5-flash') {
+/**
+ * Execute a generation call with automatic fallback across available Flash models
+ */
+async function generateContentWithFallback(prompt: string): Promise<string> {
   const apiKey = getGeminiApiKey();
   if (!apiKey) {
     throw new Error(
       'Gemini API Key is missing. Please click the "AI Key / Settings" tab to paste your free Google AI Studio key (or add NEXT_PUBLIC_GEMINI_API_KEY to .env.local).'
     );
   }
+
   const genAI = new GoogleGenerativeAI(apiKey);
-  return genAI.getGenerativeModel({ model: modelName });
+  let lastError: any = null;
+
+  for (const modelName of GEMINI_MODELS) {
+    try {
+      const model = genAI.getGenerativeModel({ model: modelName });
+      const result = await model.generateContent(prompt);
+      const text = result.response.text();
+      if (text) return text;
+    } catch (err: any) {
+      console.warn(`[Gemini] Model ${modelName} failed, attempting next model...`, err?.message);
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error('Failed to generate response with all available Gemini Flash models.');
 }
 
 /**
  * 1. Generate High-Yield Study Summary & Revision Notes
  */
 export async function generateStudyNotes(subject: string, unitName?: string, topics: string[] = []): Promise<string> {
-  const model = getGenerativeModel('gemini-1.5-flash');
-
   const topicsList = topics.length > 0 ? topics.join(', ') : 'All key syllabus topics';
   const unitContext = unitName ? `Unit/Chapter: "${unitName}"` : 'Complete Subject Overview';
 
@@ -78,8 +97,7 @@ Please format your response in clear, beautiful Markdown with:
 Keep the explanations clear, concise, and optimized for rapid student revision.
 `;
 
-  const result = await model.generateContent(prompt);
-  return result.response.text();
+  return generateContentWithFallback(prompt);
 }
 
 /**
@@ -99,8 +117,6 @@ export async function generatePracticeQuiz(
   topics: string[] = [],
   count: number = 4
 ): Promise<QuizQuestion[]> {
-  const model = getGenerativeModel('gemini-1.5-flash');
-
   const topicsList = topics.length > 0 ? topics.join(', ') : 'Subject syllabus';
   const unitContext = unitName ? `Unit: "${unitName}"` : 'General Subject';
 
@@ -124,8 +140,7 @@ Return ONLY a valid, raw JSON array of objects matching this exact structure wit
 Ensure each question has exactly 4 options and difficulty is one of ["Easy", "Medium", "Hard"].
 `;
 
-  const result = await model.generateContent(prompt);
-  const text = result.response.text().trim();
+  const text = await generateContentWithFallback(prompt);
   
   // Clean JSON output in case markdown code fences are present
   const cleanJson = text.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
@@ -154,8 +169,6 @@ Ensure each question has exactly 4 options and difficulty is one of ["Easy", "Me
  * 3. Generate Personalized AI Study Strategy & Revision Schedule
  */
 export async function generateSmartStudyStrategy(exams: Exam[]): Promise<string> {
-  const model = getGenerativeModel('gemini-1.5-flash');
-
   const examSummaries = exams.map(e => {
     const prep = calculatePreparedness(e);
     const urgency = calculateUrgency(e);
@@ -178,8 +191,7 @@ Provide an actionable, realistic, and inspiring study strategy in Markdown:
 5. 🚀 **Motivational Boost**: A short encouragement to keep them focused.
 `;
 
-  const result = await model.generateContent(prompt);
-  return result.response.text();
+  return generateContentWithFallback(prompt);
 }
 
 /**
@@ -190,23 +202,41 @@ export async function askAITutor(
   userQuestion: string,
   chatHistory: { role: 'user' | 'model'; text: string }[] = []
 ): Promise<string> {
-  const model = getGenerativeModel('gemini-1.5-flash');
+  const apiKey = getGeminiApiKey();
+  if (!apiKey) {
+    throw new Error(
+      'Gemini API Key is missing. Please click the "AI Key / Settings" tab to paste your free Google AI Studio key (or add NEXT_PUBLIC_GEMINI_API_KEY to .env.local).'
+    );
+  }
 
-  const chat = model.startChat({
-    history: chatHistory.map(h => ({
-      role: h.role,
-      parts: [{ text: h.text }]
-    })),
-    generationConfig: {
-      maxOutputTokens: 1000,
-    }
-  });
+  const genAI = new GoogleGenerativeAI(apiKey);
+  let lastError: any = null;
 
-  const prompt = `[Subject Context: ${subject || 'Academic Studies'}]
+  for (const modelName of GEMINI_MODELS) {
+    try {
+      const model = genAI.getGenerativeModel({ model: modelName });
+      const chat = model.startChat({
+        history: chatHistory.map(h => ({
+          role: h.role,
+          parts: [{ text: h.text }]
+        })),
+        generationConfig: {
+          maxOutputTokens: 1000,
+        }
+      });
+
+      const prompt = `[Subject Context: ${subject || 'Academic Studies'}]
 Question: ${userQuestion}
 
 Please provide a clear, easy-to-understand explanation with steps and intuitive examples if helpful.`;
 
-  const result = await chat.sendMessage(prompt);
-  return result.response.text();
+      const result = await chat.sendMessage(prompt);
+      return result.response.text();
+    } catch (err: any) {
+      console.warn(`[Gemini Tutor] Model ${modelName} failed, attempting next model...`, err?.message);
+      lastError = err;
+    }
+  }
+
+  throw lastError || new Error('Failed to get response from AI Tutor.');
 }
