@@ -23,7 +23,7 @@ import { cn } from '../utils';
 
 type Props = {
   exams: Exam[];
-  onStartFocusSession?: (subject: string) => void;
+  onStartFocusSession?: (subject: string, minutes?: number, rationale?: string, targetTopic?: string) => void;
 };
 
 const STORAGE_KEY = 'ai_performance_evaluation_data';
@@ -309,7 +309,7 @@ export default function AIPerformanceWidget({ exams, onStartFocusSession }: Prop
 
                     {onStartFocusSession && (
                       <button
-                        onClick={() => onStartFocusSession(presc.subject)}
+                        onClick={() => onStartFocusSession(presc.subject, presc.recommendedMinutes, presc.rationale, presc.actionTitle)}
                         className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow-sm transition-all shrink-0 self-start sm:self-auto cursor-pointer"
                       >
                         <span>Start in Focus Studio</span>

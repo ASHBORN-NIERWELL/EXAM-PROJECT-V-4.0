@@ -51,6 +51,12 @@ export default function ExamTracker() {
   const [expandedExamId, setExpandedExamId] = useState<string | null>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isAIOpen, setIsAIOpen] = useState(false);
+  const [focusTargetState, setFocusTargetState] = useState<{
+    examId?: string;
+    minutes?: number;
+    rationale?: string;
+    targetTopic?: string;
+  } | null>(null);
   const { user, profile } = useAuth();
 
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -119,7 +125,7 @@ export default function ExamTracker() {
   };
 
   // --- HIGH REWARD FUNCTION: Focus Studio Completion ---
-  const handleFocusSessionComplete = (examId: string, minutes: number) => {
+  const handleFocusSessionComplete = (examId: string, minutes: number, xpBonus: number = 5) => {
     const targetExam = exams.find(e => e.id === examId);
     const victoryUnit: Unit = {
         id: Date.now().toString(),
@@ -133,8 +139,8 @@ export default function ExamTracker() {
     setExams(exams.map(e => {
         if (e.id !== examId) return e;
         
-        // Massive reward: bump familiarity by 5 points per session automatically
-        const newFamiliarity = Math.min(100, e.familiarity + 5);
+        // Dynamic reward: bump familiarity by xpBonus automatically
+        const newFamiliarity = Math.min(100, e.familiarity + xpBonus);
         const updatedUnits = [...e.units, victoryUnit];
         const tempExam = { ...e, units: updatedUnits, familiarity: newFamiliarity };
         const newScore = calculatePreparedness(tempExam);
@@ -144,7 +150,7 @@ export default function ExamTracker() {
         return { ...tempExam, history: newHistory };
     }));
     analyticsTracker.completeFocusSession(targetExam?.subject || 'Exam Study', minutes);
-    showToast(`Epic! +5 Mastery XP to ${targetExam?.subject || 'Exam'}`, "success");
+    showToast(`Epic! +${xpBonus} Mastery XP to ${targetExam?.subject || 'Exam'}`, "success");
   };
 
   // ... (Data Handlers with Analytics) ...
@@ -190,10 +196,23 @@ export default function ExamTracker() {
     analyticsTracker.switchTab(tab);
   };
 
-  const handleStartFocusFromAI = (subjectName: string) => {
+  const handleStartFocusFromAI = (subjectName: string, minutes?: number, rationale?: string, targetTopic?: string) => {
+    const target = exams.find(e => 
+      e.subject.toLowerCase().includes(subjectName.toLowerCase()) || 
+      subjectName.toLowerCase().includes(e.subject.toLowerCase())
+    );
+    
+    if (target) {
+      setFocusTargetState({
+        examId: target.id,
+        minutes,
+        rationale,
+        targetTopic
+      });
+    }
     setActiveTab('focus-studio');
     analyticsTracker.switchTab('focus-studio');
-    showToast(`Loaded "${subjectName}" into Focus Studio!`, 'info');
+    showToast(`AI Calibrated Focus Studio for "${subjectName}"`, 'info');
   };
 
   const handleToggleTheme = () => {
@@ -366,7 +385,14 @@ export default function ExamTracker() {
         )}
 
         {activeTab === 'focus-studio' && (
-          <FocusStudioTab exams={exams} onSessionComplete={handleFocusSessionComplete} />
+          <FocusStudioTab 
+            exams={exams} 
+            onSessionComplete={handleFocusSessionComplete}
+            initialExamId={focusTargetState?.examId}
+            initialMinutes={focusTargetState?.minutes}
+            initialRationale={focusTargetState?.rationale}
+            initialTargetTopic={focusTargetState?.targetTopic}
+          />
         )}
 
         {activeTab === 'timetable' && (

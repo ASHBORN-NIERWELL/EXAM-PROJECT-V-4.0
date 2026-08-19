@@ -390,3 +390,136 @@ Please provide a clear, easy-to-understand explanation with steps and intuitive 
 
   throw lastError || new Error('Failed to get response from AI Tutor.');
 }
+
+/**
+ * 6. Calculate Adaptive AI Focus Protocol Parameters based on Subject Telemetry
+ */
+export function calculateAIFocusProtocol(exam?: Exam): import('./types').AIFocusProtocol {
+  if (!exam) {
+    return {
+      durationMinutes: 25,
+      modeName: 'Standard Pomodoro Flow',
+      intensity: 'Balanced',
+      xpMultiplier: 1.0,
+      targetObjective: 'General Focused Review',
+      cognitiveRationale: 'Standard 25-minute baseline for sustained cognitive endurance.',
+      suggestedTechnique: 'Active Recall & Summary Note Taking'
+    };
+  }
+
+  const prep = calculatePreparedness(exam);
+  const urgency = calculateUrgency(exam);
+
+  let daysLeft = 99;
+  if (exam.date) {
+    try {
+      daysLeft = Math.max(0, differenceInDays(parseISO(exam.date), new Date()));
+    } catch (e) {
+      daysLeft = 99;
+    }
+  }
+
+  // Memory retention calculation
+  let retention = 100;
+  if (exam.units && exam.units.length > 0) {
+    const lastDates = exam.units.filter(u => u.lastStudied).map(u => new Date(u.lastStudied).getTime());
+    if (lastDates.length > 0) {
+      const mostRecent = Math.max(...lastDates);
+      const daysSince = differenceInDays(new Date(), new Date(mostRecent));
+      retention = Math.max(0, 100 - (daysSince * 10));
+    } else {
+      retention = 20;
+    }
+  }
+
+  const unstudiedUnit = exam.units?.find(u => !u.lastStudied || u.hours === 0);
+  const weakTopic = exam.topics?.find(t => t.status === 'bad');
+
+  // Decision Logic:
+  // 1. Critical Memory Decay (< 40% retention): Rapid Blitz to restore forgetting curve
+  if (retention < 40) {
+    return {
+      durationMinutes: 20,
+      modeName: '⚡ Active Recall Recovery Blitz',
+      intensity: 'High Intensity',
+      xpMultiplier: 2.0,
+      targetObjective: weakTopic?.name || unstudiedUnit?.name || `Core Foundations of ${exam.subject}`,
+      cognitiveRationale: `Memory retention has dropped to ${retention}%. A rapid 20-minute retrieval burst triggers synaptic consolidation before memory trace decay.`,
+      suggestedTechnique: 'Blurting Method (write everything from memory, then check notes)'
+    };
+  }
+
+  // 2. High Urgency with Approaching Exam (<= 4 days and prep < 70%): Deep Immersion
+  if (daysLeft <= 4 && prep < 70) {
+    return {
+      durationMinutes: 45,
+      modeName: '🔥 High-Yield Exam Immersion',
+      intensity: 'Hyperfocus',
+      xpMultiplier: 2.5,
+      targetObjective: weakTopic?.name || unstudiedUnit?.name || `High-Frequency Exam Problems in ${exam.subject}`,
+      cognitiveRationale: `Only ${daysLeft} days until exam with ${100 - prep}% preparation gap. 45-minute deep work block maximizes problem-solving throughput.`,
+      suggestedTechnique: 'Past Exam Problem Sets under timed conditions'
+    };
+  }
+
+  // 3. Moderate Urgency & Syllabus Expansion: 35-min Concept Sprints
+  if (prep < 50 || (exam.credits && exam.credits >= 4)) {
+    return {
+      durationMinutes: 35,
+      modeName: '🎯 Deep Concept Mastery Sprint',
+      intensity: 'High Intensity',
+      xpMultiplier: 1.6,
+      targetObjective: unstudiedUnit?.name || weakTopic?.name || `Complex Unit Concepts in ${exam.subject}`,
+      cognitiveRationale: `High credit course weight (${exam.credits || 4} credits). 35 minutes provides optimal balance of conceptual depth and cognitive stamina.`,
+      suggestedTechnique: 'Feynman Technique (explain complex concepts aloud simply)'
+    };
+  }
+
+  // 4. Well-Prepared / Spaced Maintenance (> 75% prep): 25-min Maintenance Flow
+  if (prep >= 75) {
+    return {
+      durationMinutes: 25,
+      modeName: '🛡️ Spaced Repetition Maintenance',
+      intensity: 'Balanced',
+      xpMultiplier: 1.2,
+      targetObjective: `Fine-tuning & Flashcards for ${exam.subject}`,
+      cognitiveRationale: `Strong foundation (${prep}% preparedness). 25 minutes of spaced retrieval prevents forgetting curve erosion.`,
+      suggestedTechnique: 'Flashcard Drills & Micro Practice Tests'
+    };
+  }
+
+  // Default Standard Flow
+  return {
+    durationMinutes: 30,
+    modeName: '✨ AI Adaptive Focus Flow',
+    intensity: 'Balanced',
+    xpMultiplier: 1.4,
+    targetObjective: weakTopic?.name || unstudiedUnit?.name || `Key Chapters in ${exam.subject}`,
+    cognitiveRationale: 'AI calibrated duration based on balanced cognitive load and syllabus trajectory.',
+    suggestedTechnique: 'Active Reading & Practice Questions'
+  };
+}
+
+/**
+ * 7. Generate Real-time AI Focus Mission Briefing
+ */
+export async function generateAIFocusMissionBrief(subject: string, targetObjective: string, minutes: number): Promise<string> {
+  const prompt = `
+You are an elite academic deep-work coach.
+The student is starting an AI-prescribed ${minutes}-minute focus session on:
+Subject: ${subject}
+Target Objective: ${targetObjective}
+
+Provide a 2-sentence laser-focused mission brief:
+- Sentence 1: Specific high-yield objective to accomplish in this ${minutes}m block.
+- Sentence 2: One mental pitfall to avoid (e.g. passive reading, getting stuck on details).
+Keep it inspiring, concise, and actionable without markdown headings.
+`;
+
+  try {
+    return await generateContentWithFallback(prompt);
+  } catch (e) {
+    return `Focus exclusively on mastering ${targetObjective} through active problem solving. Avoid passive reading; test your recall after every section.`;
+  }
+}
+

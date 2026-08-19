@@ -54,3 +54,13 @@ export type PerformanceEvaluation = {
   cognitiveStrategy: string;
   evaluatedAt: string;
 };
+
+export type AIFocusProtocol = {
+  durationMinutes: number;
+  modeName: string;
+  intensity: 'Balanced' | 'High Intensity' | 'Hyperfocus';
+  xpMultiplier: number;
+  targetObjective: string;
+  cognitiveRationale: string;
+  suggestedTechnique: string;
+};
