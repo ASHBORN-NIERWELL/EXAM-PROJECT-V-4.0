@@ -27,6 +27,7 @@ import {
   askAITutor,
   getGeminiApiKey,
   saveCustomGeminiApiKey,
+  formatGeminiError,
   QuizQuestion
 } from '../aiService';
 import { analyticsTracker } from '../analytics';
@@ -109,7 +110,7 @@ export default function AIStudyAssistantModal({ isOpen, onClose, exams }: Props)
       const notes = await generateStudyNotes(currentExam.subject, unitName, topics);
       setNotesOutput(notes);
     } catch (err: any) {
-      setErrorMessage(err.message || 'Failed to generate study notes. Check your API key or connection.');
+      setErrorMessage(formatGeminiError(err));
     } finally {
       setIsGeneratingNotes(false);
     }
@@ -131,7 +132,7 @@ export default function AIStudyAssistantModal({ isOpen, onClose, exams }: Props)
       const questions = await generatePracticeQuiz(currentExam.subject, unitName, topics, 4);
       setQuizQuestions(questions);
     } catch (err: any) {
-      setErrorMessage(err.message || 'Failed to generate quiz. Check your API key or connection.');
+      setErrorMessage(formatGeminiError(err));
     } finally {
       setIsGeneratingQuiz(false);
     }
@@ -149,7 +150,7 @@ export default function AIStudyAssistantModal({ isOpen, onClose, exams }: Props)
       const strategy = await generateSmartStudyStrategy(exams);
       setStrategyOutput(strategy);
     } catch (err: any) {
-      setErrorMessage(err.message || 'Failed to generate study strategy.');
+      setErrorMessage(formatGeminiError(err));
     } finally {
       setIsGeneratingStrategy(false);
     }
@@ -173,7 +174,7 @@ export default function AIStudyAssistantModal({ isOpen, onClose, exams }: Props)
       const reply = await askAITutor(currentExam?.subject || 'Exam Prep', userText, tutorMessages);
       setTutorMessages([...newHistory, { role: 'model' as const, text: reply }]);
     } catch (err: any) {
-      setErrorMessage(err.message || 'Failed to get answer from AI Tutor.');
+      setErrorMessage(formatGeminiError(err));
     } finally {
       setIsTutorThinking(false);
     }

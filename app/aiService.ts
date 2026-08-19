@@ -13,7 +13,7 @@ export function getGeminiApiKey(): string {
       return customKey.trim();
     }
   }
-  return process.env.NEXT_PUBLIC_GEMINI_API_KEY || process.env.NEXT_PUBLIC_FIREBASE_API_KEY || '';
+  return process.env.NEXT_PUBLIC_GEMINI_API_KEY || '';
 }
 
 export function saveCustomGeminiApiKey(key: string) {
@@ -26,11 +26,25 @@ export function saveCustomGeminiApiKey(key: string) {
   }
 }
 
+export function formatGeminiError(err: any): string {
+  const msg = err?.message || String(err);
+  if (msg.includes('API_KEY_SERVICE_BLOCKED') || msg.includes('403')) {
+    return 'Your API key does not have Generative Language permissions enabled. Please generate a free key from Google AI Studio (aistudio.google.com/app/apikey) and paste it in the "AI Key / Settings" tab.';
+  }
+  if (msg.includes('API_KEY_INVALID') || msg.includes('400')) {
+    return 'Invalid Gemini API key. Please verify your key in the "AI Key / Settings" tab.';
+  }
+  if (msg.includes('RESOURCE_EXHAUSTED') || msg.includes('429')) {
+    return 'Rate limit reached. Please wait a moment before trying again.';
+  }
+  return msg || 'An error occurred while communicating with Gemini AI.';
+}
+
 function getGenerativeModel(modelName: string = 'gemini-1.5-flash') {
   const apiKey = getGeminiApiKey();
   if (!apiKey) {
     throw new Error(
-      'Gemini API Key is missing. Please set NEXT_PUBLIC_GEMINI_API_KEY in your .env.local or enter your free Google AI Studio key in the AI Assistant settings.'
+      'Gemini API Key is missing. Please click the "AI Key / Settings" tab to paste your free Google AI Studio key (or add NEXT_PUBLIC_GEMINI_API_KEY to .env.local).'
     );
   }
   const genAI = new GoogleGenerativeAI(apiKey);
