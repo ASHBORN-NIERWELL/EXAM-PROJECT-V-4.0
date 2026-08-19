@@ -12,6 +12,8 @@ import {
   Zap,
   RefreshCw,
   ChevronRight,
+  ChevronUp,
+  ChevronDown,
   ShieldAlert,
   Flame,
   Layers
@@ -27,13 +29,15 @@ type Props = {
 };
 
 const STORAGE_KEY = 'ai_performance_evaluation_data';
+const COLLAPSE_KEY = 'ai_telemetry_collapsed';
 
 export default function AIPerformanceWidget({ exams, onStartFocusSession }: Props) {
   const [evaluation, setEvaluation] = useState<PerformanceEvaluation | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [isCollapsed, setIsCollapsed] = useState<boolean>(false);
 
-  // Load cached evaluation on mount
+  // Load cached evaluation and collapse state on mount
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const cached = localStorage.getItem(STORAGE_KEY);
@@ -44,8 +48,20 @@ export default function AIPerformanceWidget({ exams, onStartFocusSession }: Prop
           console.error('Failed to parse cached evaluation', e);
         }
       }
+      const savedCollapsed = localStorage.getItem(COLLAPSE_KEY);
+      if (savedCollapsed === 'true') {
+        setIsCollapsed(true);
+      }
     }
   }, []);
+
+  const toggleCollapse = () => {
+    const nextState = !isCollapsed;
+    setIsCollapsed(nextState);
+    if (typeof window !== 'undefined') {
+      localStorage.setItem(COLLAPSE_KEY, nextState ? 'true' : 'false');
+    }
+  };
 
   const handleRunEvaluation = async () => {
     if (exams.length === 0) return;
@@ -115,8 +131,8 @@ export default function AIPerformanceWidget({ exams, onStartFocusSession }: Prop
       {/* Background ambient gradient glow */}
       <div className="absolute top-0 right-0 w-72 h-72 bg-gradient-to-bl from-indigo-500/10 via-purple-500/5 to-transparent rounded-full pointer-events-none -mr-20 -mt-20 blur-3xl"></div>
 
-      {/* Header & Evaluation Trigger */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-700/60 pb-5">
+      {/* Header & Evaluation Trigger with Collapse Button */}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-700/60 pb-4">
         <div className="flex items-center gap-3">
           <div className="p-2.5 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-600 text-white shadow-md shadow-indigo-500/20">
             <Activity size={22} className="animate-pulse" />
@@ -136,15 +152,27 @@ export default function AIPerformanceWidget({ exams, onStartFocusSession }: Prop
           </div>
         </div>
 
-        <button
-          onClick={handleRunEvaluation}
-          disabled={isLoading}
-          className="flex items-center justify-center gap-2 px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-700 dark:hover:bg-slate-600 text-white text-xs font-bold shadow-sm transition-all disabled:opacity-50 cursor-pointer self-start sm:self-auto shrink-0"
-          title="Run live AI psychometric & telemetry analysis"
-        >
-          <RefreshCw size={14} className={isLoading ? 'animate-spin' : ''} />
-          <span>{isLoading ? 'Synthesizing Telemetry...' : 'Refresh AI Diagnostic'}</span>
-        </button>
+        <div className="flex items-center gap-2 self-start sm:self-auto">
+          <button
+            onClick={handleRunEvaluation}
+            disabled={isLoading}
+            className="flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-700 dark:hover:bg-slate-600 text-slate-700 dark:text-slate-200 text-xs font-bold transition-all disabled:opacity-50 cursor-pointer shrink-0"
+            title="Refresh live AI analysis"
+          >
+            <RefreshCw size={13} className={isLoading ? 'animate-spin' : ''} />
+            <span className="hidden md:inline">{isLoading ? 'Synthesizing...' : 'Refresh'}</span>
+          </button>
+
+          {/* Collapse / Expand Toggle Button */}
+          <button
+            onClick={toggleCollapse}
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/50 dark:hover:bg-indigo-900/50 border border-indigo-200 dark:border-indigo-800 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-all cursor-pointer shrink-0 shadow-sm"
+            title={isCollapsed ? "Expand AI Analysis" : "Collapse AI Analysis"}
+          >
+            {isCollapsed ? <ChevronDown size={15} /> : <ChevronUp size={15} />}
+            <span>{isCollapsed ? 'Expand' : 'Collapse'}</span>
+          </button>
+        </div>
       </div>
 
       {error && (
@@ -154,9 +182,42 @@ export default function AIPerformanceWidget({ exams, onStartFocusSession }: Prop
         </div>
       )}
 
-      {/* KPI Stats & Health Gauge */}
-      {evaluation && (
-        <div className="space-y-6">
+      {/* COMPACT VIEW (WHEN COLLAPSED) */}
+      {isCollapsed && evaluation && (
+        <div className="flex flex-wrap items-center justify-between gap-4 p-4 rounded-2xl bg-slate-50/80 dark:bg-slate-900/50 border border-slate-100 dark:border-slate-800/80 animate-in fade-in duration-200">
+          <div className="flex items-center gap-3 flex-wrap">
+            <div className="flex items-baseline gap-1.5">
+              <span className="text-xs font-bold text-slate-400 uppercase">Health Score:</span>
+              <span className="text-xl font-black text-slate-900 dark:text-white">
+                {evaluation.overallHealthScore}/100
+              </span>
+            </div>
+            
+            <span className={cn("px-2.5 py-0.5 rounded-lg border text-[11px] font-black uppercase flex items-center gap-1", statusBadge.color)}>
+              <StatusIcon size={12} />
+              <span>{evaluation.overallStatus}</span>
+            </span>
+
+            <span className="text-slate-300 dark:text-slate-700 hidden sm:inline">|</span>
+
+            <p className="text-xs text-slate-600 dark:text-slate-300 font-medium line-clamp-1 max-w-md">
+              {evaluation.executiveSummary}
+            </p>
+          </div>
+
+          <button
+            onClick={toggleCollapse}
+            className="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1 shrink-0 ml-auto"
+          >
+            <span>View Full Diagnostic Breakdown</span>
+            <ChevronDown size={14} />
+          </button>
+        </div>
+      )}
+
+      {/* EXPANDED VIEW (KPI Stats & Full Health Breakdown) */}
+      {!isCollapsed && evaluation && (
+        <div className="space-y-6 animate-in fade-in duration-300">
           
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             
