@@ -1,7 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { BookOpen, LayoutDashboard, Calendar, HardDrive, Moon, Sun, Loader2 } from 'lucide-react';
+import { BookOpen, LayoutDashboard, Calendar, HardDrive, Moon, Sun, Loader2, Sparkles, LogOut } from 'lucide-react';
 import { Exam, Unit } from '../types';
 import ExamInputForm from './ExamInputForm';
 import ExamCard from './ExamCard';
@@ -13,11 +13,12 @@ import FocusStudioTab from './FocusStudioTab';
 import ToastManager, { type Toast } from './ToastManager'; 
 import CharacterEvolution from './CharacterEvolution'; 
 import ProfileModal from './ProfileModal'; 
+import AIStudyAssistantModal from './AIStudyAssistantModal';
+import { analyticsTracker, useAnalyticsPageView } from '../analytics';
 import { cn, calculatePreparedness } from '../utils';
 import { db } from '../firebase';
 import { doc, getDoc, setDoc } from 'firebase/firestore';
 import { useAuth } from './AuthProvider';
-import { LogOut } from 'lucide-react';
 import { auth } from '../firebase';
 
 const INITIAL_DATA: Exam[] = [
@@ -38,6 +39,8 @@ const INITIAL_DATA: Exam[] = [
 type Tab = 'dashboard' | 'timetable' | 'weekly-plan' | 'focus-studio';
 
 export default function ExamTracker() {
+  useAnalyticsPageView('Exam Dashboard');
+
   const [exams, setExams] = useState<Exam[]>([]);
   const [completedPlanBlocks, setCompletedPlanBlocks] = useState<string[]>([]);
   const [isLoaded, setIsLoaded] = useState(false);
@@ -46,6 +49,7 @@ export default function ExamTracker() {
   const [darkMode, setDarkMode] = useState(false);
   const [expandedExamId, setExpandedExamId] = useState<string | null>(null);
   const [isProfileOpen, setIsProfileOpen] = useState(false);
+  const [isAIOpen, setIsAIOpen] = useState(false);
   const { user, profile } = useAuth();
 
   const [toasts, setToasts] = useState<Toast[]>([]);
@@ -115,6 +119,7 @@ export default function ExamTracker() {
 
   // --- HIGH REWARD FUNCTION: Focus Studio Completion ---
   const handleFocusSessionComplete = (examId: string, minutes: number) => {
+    const targetExam = exams.find(e => e.id === examId);
     const victoryUnit: Unit = {
         id: Date.now().toString(),
         name: `🎯 Focus Session (${minutes}m)`,
@@ -137,18 +142,28 @@ export default function ExamTracker() {
         const newHistory = [...(e.history || []), { date: new Date().toISOString(), score: newScore }];
         return { ...tempExam, history: newHistory };
     }));
-    showToast(`Epic! +5 Mastery XP to ${exams.find(e => e.id === examId)?.subject}`, "success");
+    analyticsTracker.completeFocusSession(targetExam?.subject || 'Exam Study', minutes);
+    showToast(`Epic! +5 Mastery XP to ${targetExam?.subject || 'Exam'}`, "success");
   };
 
-  // ... (Data Handlers remain same) ...
+  // ... (Data Handlers with Analytics) ...
   const handleAddExam = (subject: string, date: string, time: string, credits: number, familiarity: number) => {
     const newExam: Exam = { id: Date.now().toString(), subject, date, time, credits, familiarity, units: [], history: [{ date: new Date().toISOString(), score: familiarity }], notes: '', topics: [] };
     setExams([...exams, newExam]);
+    analyticsTracker.createExam(subject, credits, 0);
     showToast(`Added "${subject}"`, 'success'); 
     setActiveTab('dashboard'); 
   };
-  const handleDeleteExam = (id: string) => { setExams(exams.filter((e) => e.id !== id)); showToast("Subject deleted", 'info'); };
-  const handleUpdateExam = (updatedExam: Exam) => { setExams(exams.map((e) => (e.id === updatedExam.id ? updatedExam : e))); };
+  const handleDeleteExam = (id: string) => { 
+    const examToDelete = exams.find(e => e.id === id);
+    if (examToDelete) analyticsTracker.deleteExam(examToDelete.subject);
+    setExams(exams.filter((e) => e.id !== id)); 
+    showToast("Subject deleted", 'info'); 
+  };
+  const handleUpdateExam = (updatedExam: Exam) => { 
+    analyticsTracker.updateExam(updatedExam.subject, 'details');
+    setExams(exams.map((e) => (e.id === updatedExam.id ? updatedExam : e))); 
+  };
   const handleUpdateFamiliarity = (id: string, score: number) => {
     setExams(exams.map(e => {
       if (e.id !== id) return e;
@@ -169,6 +184,17 @@ export default function ExamTracker() {
   const handleImportUnits = (examId: string, newUnits: Unit[]) => { setExams(exams.map(e => e.id === examId ? { ...e, units: [...e.units, ...newUnits] } : e)); showToast(`Imported units`, 'success'); };
   const handleDeleteUnit = (examId: string, unitId: string) => { setExams(exams.map(e => e.id === examId ? { ...e, units: e.units.filter(u => u.id !== unitId) } : e)); showToast("Unit removed", 'info'); };
 
+  const handleTabChange = (tab: Tab) => {
+    setActiveTab(tab);
+    analyticsTracker.switchTab(tab);
+  };
+
+  const handleToggleTheme = () => {
+    const nextDark = !darkMode;
+    setDarkMode(nextDark);
+    analyticsTracker.toggleDarkMode(nextDark);
+  };
+
   if (!isLoaded) {
     return (
         <div className="flex items-center justify-center h-screen text-indigo-600 dark:text-indigo-400 bg-slate-50 dark:bg-slate-950" suppressHydrationWarning={true}>
@@ -185,6 +211,12 @@ export default function ExamTracker() {
         isOpen={isProfileOpen} 
         onClose={() => setIsProfileOpen(false)} 
         exams={exams} 
+      />
+
+      <AIStudyAssistantModal
+        isOpen={isAIOpen}
+        onClose={() => setIsAIOpen(false)}
+        exams={exams}
       />
 
       <div className="max-w-6xl mx-auto p-4 md:p-8 space-y-8 font-sans">
@@ -204,6 +236,16 @@ export default function ExamTracker() {
              <CharacterEvolution exams={exams} compact={true} />
 
              <div className="flex flex-wrap items-center justify-center md:justify-end gap-3 w-full">
+                 {/* AI Assistant Trigger Button */}
+                 <button
+                    onClick={() => setIsAIOpen(true)}
+                    className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-700 hover:to-pink-700 text-white font-bold text-xs shadow-md shadow-indigo-500/20 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+                    title="Open Firebase Gemini AI Study Copilot"
+                 >
+                    <Sparkles size={15} className="animate-pulse text-amber-300" />
+                    <span>AI Copilot</span>
+                 </button>
+
                  <button 
                     onClick={() => setIsProfileOpen(true)}
                     className="w-10 h-10 shrink-0 rounded-full bg-indigo-100 dark:bg-indigo-900/30 text-2xl flex items-center justify-center border-2 border-indigo-200 dark:border-indigo-700 hover:scale-105 transition-transform shadow-sm cursor-pointer"
@@ -222,7 +264,7 @@ export default function ExamTracker() {
                 <div className="hidden sm:block w-px h-8 bg-slate-200 dark:bg-slate-700 mx-1"></div>
 
                 <button 
-                    onClick={() => setDarkMode(!darkMode)}
+                    onClick={handleToggleTheme}
                     className="p-2.5 shrink-0 rounded-xl bg-white dark:bg-slate-800 text-slate-500 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 shadow-sm border border-slate-200 dark:border-slate-700 transition-all"
                     title="Toggle Theme"
                 >
@@ -231,25 +273,25 @@ export default function ExamTracker() {
 
                 <div className="bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex items-center overflow-x-auto w-full sm:w-auto mt-2 sm:mt-0 snap-x">
                     <button 
-                        onClick={() => setActiveTab('dashboard')}
+                        onClick={() => handleTabChange('dashboard')}
                         className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'dashboard' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
                         <LayoutDashboard size={16} /> <span className="hidden sm:inline">Dashboard</span>
                     </button>
                     <button 
-                        onClick={() => setActiveTab('weekly-plan')}
+                        onClick={() => handleTabChange('weekly-plan')}
                         className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'weekly-plan' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
                         📅 <span className="hidden sm:inline">Weekly Plan</span>
                     </button>
                     <button 
-                        onClick={() => setActiveTab('focus-studio')}
+                        onClick={() => handleTabChange('focus-studio')}
                         className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'focus-studio' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
                         ⚡ <span className="hidden sm:inline">Focus Studio</span>
                     </button>
                     <button 
-                        onClick={() => setActiveTab('timetable')}
+                        onClick={() => handleTabChange('timetable')}
                         className={cn("px-4 py-2 rounded-lg text-sm font-bold flex items-center gap-2 transition-all whitespace-nowrap snap-start", activeTab === 'timetable' ? "bg-white dark:bg-slate-700 shadow-sm text-indigo-600 dark:text-indigo-400" : "text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:hover:text-slate-200")}
                     >
                         <Calendar size={16} /> <span className="hidden sm:inline">Timeline</span>

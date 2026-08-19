@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { Play, Pause, RotateCcw, Target, Zap } from 'lucide-react';
 import { Exam } from '../types';
 import confetti from 'canvas-confetti';
+import { analyticsTracker } from '../analytics';
 
 type Props = {
   exams: Exam[];
@@ -51,7 +52,12 @@ export default function FocusStudioTab({ exams, onSessionComplete }: Props) {
 
   const toggleTimer = () => {
     if (!selectedExamId) return;
-    setIsActive(!isActive);
+    const nextState = !isActive;
+    setIsActive(nextState);
+    if (nextState) {
+      const subject = exams.find(e => e.id === selectedExamId)?.subject || 'General Study';
+      analyticsTracker.startFocusSession(subject, 25);
+    }
   };
 
   const handleReset = () => {

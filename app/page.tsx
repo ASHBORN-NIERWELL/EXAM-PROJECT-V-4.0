@@ -7,7 +7,11 @@ import { auth, googleProvider } from './firebase';
 import { useAuth } from './components/AuthProvider';
 import { BookOpen, UserCircle2, Mail, Lock, LogIn, Sparkles, Loader2, Info } from 'lucide-react';
 
+import { analyticsTracker, useAnalyticsPageView } from './analytics';
+
 export default function Home() {
+  useAnalyticsPageView('Login & Registration');
+
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [isLogin, setIsLogin] = useState(true);
@@ -34,8 +38,10 @@ export default function Home() {
       
       if (isLogin) {
         await signInWithEmailAndPassword(auth, email, password);
+        analyticsTracker.auth('email', 'login');
       } else {
         await createUserWithEmailAndPassword(auth, email, password);
+        analyticsTracker.auth('email', 'sign_up');
       }
     } catch (err: any) {
       setError(err.message || 'Authentication failed');
@@ -49,6 +55,7 @@ export default function Home() {
     try {
       await setPersistence(auth, rememberMe ? browserLocalPersistence : browserSessionPersistence);
       await signInWithPopup(auth, googleProvider);
+      analyticsTracker.auth('google', 'login');
     } catch (err: any) {
       setError(err.message || 'Google Sign-In failed');
       setIsProcessing(false);
